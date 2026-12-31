@@ -740,9 +740,9 @@ class Sim:
         return code
 
     def repro(self):
-        """Everything another person needs for the same run, except the firmware: only its fingerprint."""
+        """Everything another person needs for the same run, except the firmware and the numbers of the board: only their fingerprints."""
         return dict(format=FORMAT, sha256=self.image_info['sha256'] if self.image_info else None,
-                    version=self.image_info['version'] if self.image_info else None,
+                    version=self.image_info['version'] if self.image_info else None, board=self.values.fingerprint,
                     options={k: v for k, v in self.initial.items() if v != DEFAULTS[k] or k == 'keyboard' or k in BEFORE or k in self.values.defaults},
                     actions=self.actions, seconds=round(self.now, 2), complete=self.complete)
 

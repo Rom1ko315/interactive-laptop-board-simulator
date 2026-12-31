@@ -483,7 +483,7 @@ function offer(run) {
   const s = U.share;
   if (!/^x415sim-[1-6]$/.test(run?.format) || !Array.isArray(run.actions)) return toast(s.bad);
   offered = run; const other = run.sha256 && st?.image && run.sha256 !== st.image.sha256, away = () => { offered = null; e.remove(); };
-  const e = h('div', { class: 'banner row' }, h('span', { class: 'grow' }, fmt(s.found, count(run.actions.filter(a => a[1]?.do !== 'lost').length)), ' ', other ? fmt(s.other, run.version || '?') + ' ' : '', !/-[56]$/.test(run.format) ? s.older + ' ' : '', run.complete === false ? s.incomplete : ''),
+  const e = h('div', { class: 'banner row' }, h('span', { class: 'grow' }, fmt(s.found, count(run.actions.filter(a => a[1]?.do !== 'lost').length)), ' ', other ? fmt(s.other, run.version || '?') + ' ' : '', run.board && run.board !== S.board.fingerprint ? s.other_board + ' ' : '', !/-[56]$/.test(run.format) ? s.older + ' ' : '', run.complete === false ? s.incomplete : ''),
     h('button', { class: 'main', onclick: () => { act('replay', { options: run.options || {}, actions: run.actions, complete: run.complete !== false }); away(); open('bench'); } }, s.play), h('button', { 'aria-label': U.names.card.close, onclick: away }, '✕'));
   $.notice.replaceChildren(e);
 }

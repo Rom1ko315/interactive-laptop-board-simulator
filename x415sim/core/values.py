@@ -3,6 +3,8 @@
 They live in one data file (board_values.json). A measured number wins over the expected one everywhere; nothing in the
 code has to change for that.
 """
+import hashlib
+import json
 import math
 
 from .power import DROP
@@ -46,6 +48,12 @@ class Values:
 
     def measured(self, *names):
         return all(self.items[name].get('measured') is not None for name in names)
+
+    @property
+    def fingerprint(self):
+        """Of the numbers alone, without dates and notes. The same run on other numbers gives other volts, so a saved run carries it."""
+        numbers = {name: [None if item.get(field) is None else float(item[field]) for field in ('expected', 'measured')] for name, item in self.items.items()}
+        return hashlib.sha256(json.dumps(numbers, sort_keys=True).encode()).hexdigest()[:12]
 
     @property
     def losses(self):

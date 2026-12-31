@@ -1,10 +1,12 @@
 """Was it really because of my change? The same run twice: with the change and without it.
 
 The simulator repeats itself exactly, so whatever differs between the two runs comes from the change and nothing else.
+One action may set several values. Then only the value in question is left out; the others change in both runs.
 """
 from difflib import SequenceMatcher
 
 from .evidence import Watch
+from .links import LOCKS
 from .sim import OWN, TICK, WATCHED
 
 
@@ -19,6 +21,18 @@ def last_change(actions, name):
     while begin and moves(actions[begin - 1]) and actions[begin][0] - actions[begin - 1][0] <= 2 / TICK:
         begin -= 1
     return begin, end
+
+
+def left_out(action, name):
+    """The same action without this value and its lock. -> action or None if nothing else was in it."""
+    if action['do'] != 'set':
+        return None                             # a move and a lock are about one value
+    lock = LOCKS.get(name, name)
+    row = {name, *(value for value, its in LOCKS.items() if its == name)}
+    rest = {k: v for k, v in action['values'].items() if k not in row}
+    if not any(LOCKS.get(k) == lock for k in rest):
+        rest.pop(lock, None)                    # two cells have one lock: it stays while the other cell needs it
+    return dict(action, values=rest) if rest else None
 
 
 def _run(strings, image, options, actions, begin, end):
@@ -49,7 +63,8 @@ def ask(strings, image, saved, name):
     begin, end = place
     first, last = actions[begin][0], actions[end - 1][0]
     with_it = _run(strings, image, saved['options'], actions[:end], first, last)
-    without = _run(strings, image, saved['options'], actions[:begin], first, last)
+    others = [[tick, rest] for tick, rest in ((tick, left_out(action, name)) for tick, action in actions[begin:end]) if rest]
+    without = _run(strings, image, saved['options'], actions[:begin] + others, first, last)
     more, less = _apart(with_it['words'], without['words'])
     pins_more, pins_less = _apart(with_it['pins'], without['pins'])
     duty, status = [without['duty'], with_it['duty']], [without['status'], with_it['status']]

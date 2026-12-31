@@ -36,7 +36,7 @@ def load_strings(lang='en'):
     strings, names, about = read(f'strings_{lang}.json'), read(f'signals_{lang}.json'), read(f'board_words_{lang}.json')
     strings['lang'], strings['names'] = lang, names
     board, values = load_board(strings['errors'], about=about)
-    strings['board'] = dict(board, about=about['about'], origins=about['origins'])
+    strings['board'] = dict(board, about=about['about'], origins=about['origins'], fingerprint=values.fingerprint)
     strings['edges'] = [round(v, 2) for v in values.adapter_edges]
     strings['defaults'] = {**DEFAULTS, **values.defaults}
     strings['bus']['registers'] = {k: {a: x['simple'] for a, x in v.items()} for k, v in names['registers'].items()}

@@ -991,6 +991,7 @@
    "found": "Saved run found, recorded actions: {}.",
    "play": "Replay",
    "other": "The run was made with different firmware ({}). The words may differ.",
+    "other_board": "The run was made with different board values (board_values.json). The voltages may differ.",
    "bad": "This is not a saved run.",
    "long": "The run is too long for a link. Save it as a file.",
    "incomplete": "The run is too long: only its beginning was recorded.",

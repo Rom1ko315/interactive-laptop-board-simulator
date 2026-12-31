@@ -324,6 +324,32 @@ class Noticed(unittest.TestCase):
         self.assertEqual(proof.last_change(drag, 'volts'), (1, 4))
         self.assertIsNone(proof.last_change(drag, 'charge'))
 
+    def test_proof_blames_only_the_value_in_question(self):
+        """Several values in one action: found by an outside review, the watts got the blame for the heat of the battery."""
+        def ask(name, **values):
+            sim = running()
+            sim.do(put(cpu_temp=52))
+            sim.do(put(**values))
+            sim.advance(3)
+            return proof.ask(STRINGS, IMAGE, json.loads(json.dumps(sim.repro())), name)
+        both = dict(rest_watts=6.0, battery_temp=65)
+        watts, heat = ask('rest_watts', **both), ask('battery_temp', **both)
+        self.assertEqual((watts['more'], watts['less'], watts['same']), ([], [], True))
+        self.assertEqual((heat['more'], heat['same']), (['12=0109'], False))
+
+    def test_what_stays_when_one_value_is_left_out(self):
+        two = put(cell1=3500, cell2=3600, cells_manual=True)
+        self.assertEqual(proof.left_out(two, 'cell1')['values'], dict(cell2=3600, cells_manual=True))
+        self.assertIsNone(proof.left_out(two, 'cells_manual'))
+        self.assertEqual(proof.left_out(put(volts=7000, volts_manual=True, lid=True), 'volts')['values'], dict(lid=True))
+        self.assertIsNone(proof.left_out(put(volts=7000), 'volts'))
+        self.assertIsNone(proof.left_out({'do': 'move', 'name': 'volts', 'value': 7000}, 'volts'))
+
+    def test_a_saved_run_names_the_numbers_of_its_board(self):
+        mine, same, other = (Sim(board).repro()['board'] for board in (PLAIN, PLAIN, measured(adapter_volts=20.0)))
+        self.assertEqual((mine == same, mine == other), (True, False))
+        self.assertEqual(STRINGS['board']['fingerprint'], Sim(STRINGS).repro()['board'])
+
     def test_nobody_reads_the_status_of_prochot(self):
         sim = running(charge=30)
         sim.do(put(cpu_watts=60.0))

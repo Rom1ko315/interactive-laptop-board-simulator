@@ -30,7 +30,7 @@ The board is an ASUS X415EA. The firmware is not imitated: the original 128 KB p
 - **Put a multimeter on any rail or signal** and see what is there now and what should be.
 - **Ask "is it really because of this?"** The simulator repeats the whole run with and without your change and shows only the difference.
 - **Drop another BIOS file** and get a passport of its controller firmware: keys, thresholds, delays, what differs from the native one.
-- **Save a run or copy a link.** It repeats to the byte.
+- **Save a run or copy a link.** It repeats to the byte on the same firmware and the same `board_values.json`; if either differs, the page says so.
 
 ![Circuit and rails: every voltage, a multimeter and faults to create](docs/screenshots/en-board.png)
 
@@ -133,7 +133,7 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 - **Поставить мультиметр** на любое питание или сигнал: сколько сейчас и сколько должно быть.
 - **Спросить «точно из-за этого?»** Симулятор повторит весь прогон с вашим изменением и без него и покажет только разницу.
 - **Бросить на страницу другой BIOS** и получить паспорт его прошивки: клавиши, пороги, задержки, отличия от родной.
-- **Сохранить прогон или скопировать ссылку.** Повторится байт в байт.
+- **Сохранить прогон или скопировать ссылку.** На той же прошивке и с тем же `board_values.json` повторится байт в байт; если что-то из них другое, страница скажет.
 
 ![Схема и питания: все напряжения, мультиметр и поломки на выбор](docs/screenshots/ru-board.png)
 
