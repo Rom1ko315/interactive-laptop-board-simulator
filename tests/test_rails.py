@@ -228,7 +228,7 @@ class WithFirmware(unittest.TestCase):
         sim.advance(3.9)
         self.assertTrue(sim.running)
         sim.advance(2.1)
-        self.assertEqual((sim.running, sim.cfg['delay_I2'], sim.repro()['format']), (False, 50, 'x415sim-6'))
+        self.assertEqual((sim.running, sim.cfg['delay_I2'], sim.repro()['format']), (False, 50, 'x415sim-7'))
 
     def test_gaps_seen_on_the_real_board(self):
         def when(sim, what, level, after=0.0):

@@ -90,5 +90,5 @@ Begin with what the firmware waits for and what it says on the bus; get one reco
 - Two recorded lines, `02=00E4` written to the battery after reset, are not explained.
 - ACOK measured 4.65 V where 6 V was expected, and ILIM 1.38 V instead of 1.18 V. The causes are unknown, so the page shows both numbers.
 - The battery curve is fitted between 14 and 45 % charge. The rest is assumed.
-- The modelled processor does not slow itself down when it overheats.
+- The heat of the processor is a rough model: it throttles at 100 °C and trips at 130 °C, but how fast it warms up is assumed.
 - The browser version was not checked in Safari or on a phone.

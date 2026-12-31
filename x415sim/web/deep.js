@@ -48,7 +48,7 @@ const findNames = text => $.nameTable.replaceChildren(...nameRows(text));
 /* row: [group, low, high, step, digits]. What stands there, who holds it and who was pulled along is worked out by core/links.py */
 const milli = v => v > 32767 ? v - 65536 : v;
 const OWN = {
-  source_volts: ['source', 0, 30, .1, 1], source_watts: ['source', 0, 150, 1, 0], cpu_watts: ['laptop', 0, 90, .5, 1], rest_watts: ['laptop', 0, 60, .5, 1], cpu_temp: ['laptop', 0, 125, 1, 0],
+  source_volts: ['source', 0, 30, .1, 1], source_watts: ['source', 0, 150, 1, 0], cpu_watts: ['laptop', 0, 90, .5, 1], rest_watts: ['laptop', 0, 60, .5, 1], cpu_temp: ['laptop', 0, 130, 1, 0],
   charge: ['battery', 0, 100, .1, 1], volts: ['battery', 5000, 10000, 1, 0], cell1: ['battery', 0, 5000, 1, 0], cell2: ['battery', 0, 5000, 1, 0],
   battery_temp: ['battery', -20, 90, 1, 0], ask_current: ['battery', 0, 8000, 10, 0], ask_voltage: ['battery', 0, 10000, 10, 0],
   charge_current: ['current', 0, 8000, 10, 0], shunt_in_r: ['current', 1, 50, 1, 0], shunt_bat_r: ['current', 1, 50, 1, 0], shunt_in: ['current', 0, 10000, 10, 0], shunt_bat: ['current', -10000, 10000, 10, 0], gauge: ['current', -10000, 10000, 10, 0]

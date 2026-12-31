@@ -10,7 +10,7 @@ Procedure: write down what you expect first, then do it.
 **Rules.** Signal lines with a pull-up only, through a resistor to ground. Do not touch power rails, 19 V, the battery, inductors or rail
 enable signals. Do not pull an EC output to ground: driver contention can burn out the pin.
 Attach hook clips and wires with no adapter and no battery.
-**The board powers on by itself as soon as the adapter is connected**, it does not wait for the button. So fit the resistor before connecting the adapter, and assume that the S0 rails are already up.
+**After it has been without the battery, the board powers on by itself as soon as the adapter is connected**, it does not wait for the button: there is no coin cell, so CMOS is cleared. With the battery kept in place and CMOS intact it waits for the button. Count on the first case: fit the resistor before connecting the adapter, and assume that the S0 rails are already up.
 
 **How to make sure the line has a pull-up and is not an output.** With an ohmmeter, unpowered: the resistance from the line to its supply rail must equal
 the pull-up resistor. A voltage reading alone is not enough: `ALL_SYSTEM_PWRGD` is pulled up to +3VS, and until +3VS is up it sits at a true zero.
@@ -27,9 +27,9 @@ the pull-up resistor. A voltage reading alone is not enough: `ALL_SYSTEM_PWRGD` 
 | Lid | a magnet on the lid sensor | `LCD_BACKOFF#` goes low, the backlight turns off, the laptop keeps running | nothing |
 | Hold the power button | hold it until the laptop turns off | the PCH turns the laptop off at about 4 s; if it does not respond, the firmware does it itself at 12 s (except builds 308 and 309). If you keep holding: at 13–28 s the board resets the EC by itself | loss of unsaved data; after a long hold the clock and BIOS settings are reset |
 | CPU does not report its temperature | there is no safe way, **do not do it** | after 30 s the fan goes to full speed, after 256 s the laptop turns itself off | overheating |
-| Button right after applying power | connect the adapter and press the button within the first half second; analyzer capture on `PM_RSMRST#` and `SUSB_EC#` | the firmware ignores a press earlier than 0.65 s. The board powers on by itself when the adapter is connected, so without a capture the test tells you nothing | nothing |
+| Button right after applying power | connect the adapter and press the button within the first half second; analyzer capture on `PM_RSMRST#` and `SUSB_EC#` | the firmware ignores a press earlier than 0.65 s. Start the laptop once beforehand and leave the battery connected: with CMOS cleared the board powers on by itself, and without a capture the test tells you nothing | nothing |
 | Open keyboard row | tape over one contact of the flex cable, unpowered | all keys in the row are dead, the rest work | tearing the flex cable |
-| Different board power rating | a potentiometer in place of the bottom resistor, without the battery. The laptop will power on by itself from the adapter: stay in the BIOS setup and keep the load low | `3F` changes from `0800` to `0C00` at code 478; this also tells us the ADC full scale: a change at 1.40 V means 3.0 V, at 1.54 it means 3.3 | a limit set too high will overload the adapter under load: refit the resistor before normal use |
+| Different board power rating | a potentiometer in place of the bottom resistor, without the battery. Without the battery CMOS is cleared, so the laptop will power on by itself from the adapter: stay in the BIOS setup and keep the load low | `3F` changes from `0800` to `0C00` at code 478; this also tells us the ADC full scale: a change at 1.40 V means 3.0 V, at 1.54 it means 3.3 | a limit set too high will overload the adapter under load: refit the resistor before normal use |
 
 ## What to measure and where to record it
 
@@ -38,7 +38,7 @@ Numbers tagged “expected” (not measured yet) are in `x415sim/board_values.js
 The program will not accept zero or a number that conflicts with its neighbors, and it will say why: that is a fault, so reproduce it on the simulator page
 instead of entering it here. These numbers do not change the validation against the captures: during the capture session the board found the adapter valid.
 
-The black probe always goes to ground. “No battery” means: adapter connected, **no battery**. The laptop will power on by itself, which is normal: the measurements at the end were taken that way.
+The black probe always goes to ground. “No battery” means: adapter connected, **no battery**. The laptop will power on by itself, which is normal, because CMOS is cleared without the battery: the measurements at the end were taken that way.
 
 | What | When | Where to probe | Expected |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Not measured: `AC_IN_OC#`, `ALL_SYSTEM_PWRGD`, the rating divider, adapter curre
 **Правила.** Только сигнальные линии с подтяжкой, через резистор на землю. Силовые линии, 19 В, батарею, дроссели и команды
 включения питаний не трогать. Выход мультиконтроллера к земле не прижимать: спор двух выходов может сжечь ножку.
 Крючки и провода ставить без блока и без батареи.
-**Плата включается сама, как только вставлен блок**, кнопку ждать не будет. Поэтому резистор ставить до подачи блока и считать, что рабочие питания уже есть.
+**Постояв без батареи, плата включается сама, как только вставлен блок**, кнопку ждать не будет: круглой батарейки нет, и CMOS сброшен. Если батарею не снимали и CMOS цел, она ждёт кнопку. Рассчитывать на первый случай: резистор ставить до подачи блока и считать, что рабочие питания уже есть.
 
 **Как убедиться, что на линии подтяжка, а не выход.** Омметром без питания: от линии до своего питания должно быть столько, сколько
 резистор подтяжки. Одного напряжения мало: у `ALL_SYSTEM_PWRGD` подтяжка идёт к +3VS, и пока +3VS не включено, на ней честный ноль.
@@ -109,9 +109,9 @@ Not measured: `AC_IN_OC#`, `ALL_SYSTEM_PWRGD`, the rating divider, adapter curre
 | Крышка | магнит к датчику крышки | `LCD_BACKOFF#` падает, подсветка гаснет, ноутбук работает | ничем |
 | Держать кнопку | держать, пока не выключится | чипсет выключает примерно на 4-й секунде; если он молчит, прошивка сама на 12-й (кроме сборок 308 и 309). Держать дальше: на 13–28-й секунде плата сбросит мультиконтроллер сама | потеря несохранённого; после долгого удержания собьются часы и настройки BIOS |
 | Процессор не отвечает о температуре | безопасного способа нет, **не делать** | через 30 с вентилятор на полную, через 256 с ноутбук выключается сам | перегрев |
-| Кнопка сразу после подачи питания | подать блок и нажать кнопку в первые полсекунды; запись анализатора на `PM_RSMRST#` и `SUSB_EC#` | нажатие раньше 0,65 с прошивка пропускает. Плата от вставленного блока включается сама, поэтому без записи опыт ничего не скажет | ничем |
+| Кнопка сразу после подачи питания | подать блок и нажать кнопку в первые полсекунды; запись анализатора на `PM_RSMRST#` и `SUSB_EC#` | нажатие раньше 0,65 с прошивка пропускает. Перед опытом один раз запустить ноутбук и батарею не отключать: со сброшенным CMOS плата включится сама, и без записи опыт ничего не скажет | ничем |
 | Обрыв строки клавиатуры | заклеить один контакт шлейфа, без питания | молчат все клавиши строки, остальные работают | порвать шлейф |
-| Другая мощность платы | потенциометр вместо нижнего резистора, без батареи. От блока ноутбук включится сам: остаться в BIOS и не нагружать | `3F` меняется с `0800` на `0C00` на коде 478; заодно узнаем шкалу АЦП: переход на 1,40 В значит 3,0 В, на 1,54 — 3,3 | завышенный предел под нагрузкой перегрузит блок: вернуть резистор до обычной работы |
+| Другая мощность платы | потенциометр вместо нижнего резистора, без батареи. Без батареи CMOS сброшен, и от блока ноутбук включится сам: остаться в BIOS и не нагружать | `3F` меняется с `0800` на `0C00` на коде 478; заодно узнаем шкалу АЦП: переход на 1,40 В значит 3,0 В, на 1,54 — 3,3 | завышенный предел под нагрузкой перегрузит блок: вернуть резистор до обычной работы |
 
 ## Что измерить и куда записать
 
@@ -120,7 +120,7 @@ Not measured: `AC_IN_OC#`, `ALL_SYSTEM_PWRGD`, the rating divider, adapter curre
 Ноль или число, которое спорит с соседними, программа не примет и скажет почему: это поломка, её надо повторить на странице,
 а не вписывать сюда. Сверку с записями эти числа не меняют: при съёмке плата блок признала.
 
-Чёрный щуп всегда на землю. «Без батареи» значит: блок подключён, **батареи нет**. Ноутбук при этом включится сам, это нормально: так и сделаны замеры в конце.
+Чёрный щуп всегда на землю. «Без батареи» значит: блок подключён, **батареи нет**. Ноутбук при этом включится сам, это нормально, без батареи CMOS сброшен: так и сделаны замеры в конце.
 
 | Что | Когда | Где встать щупом | Ждём |
 |---|---|---|---|

@@ -26,7 +26,10 @@ from .words import bytes_text, describe, raw_bytes
 
 TICK = 0.02
 MEMORY = ('1V2', '2V5', 'VTT')
-FORMAT = 'x415sim-6'        # of a saved run; 5 gives the same run, the earlier ones were made with simpler models and still open
+FORMAT = 'x415sim-7'        # of a saved run; the earlier ones were made with simpler models and still open
+THERMTRIP = 130             # degrees: the processor stops by itself and the chipset removes the power. Intel, 11th generation UP3: "approximately 130"
+RTC_ALIVE = 3.3             # V of the battery that still keep the clock and the BIOS settings; assumed
+ROOM = 30                   # degrees around the laptop, assumed together with the rest of the heat
 TRIES = 16                  # steps to one answer about the power; it needs three or four
 NOMINAL_VOLTS, RATED = 19, (0.8, 0.95)          # 3F is this share of the current of an adapter with so many watts: seen in every known build
 THERMAL_WAIT = 0.2         # s: three measurements in a row, sixteen a second
@@ -92,6 +95,7 @@ class Sim:
         self.told = 0
         self.no_reason = 0.0
         self.held, self.held_until, self.hot_for = None, None, 0.0      # why the controller is kept in reset by the board itself
+        self.cleared = self.cfg['autostart']        # CMOS is cleared: the chipset powers on as soon as it is fed
         self.sensor = self._new_sensor()
         self.button_since = None
         self.pc_queue, self.last_reset = [], 0
@@ -257,10 +261,21 @@ class Sim:
             self.board.plug_adapter(self.power.told)
 
     def _all_dark(self):
-        """Without any voltage nobody remembers anything."""
+        """Without any voltage nobody remembers anything. Only the clock of the chipset lives on, as long as there is a battery."""
+        if not (self.battery.connected and self.battery.emf >= RTC_ALIVE):
+            self._clear_cmos()
         self.held, self.held_until, self.hot_for, self.button_since = None, None, 0.0, None
         self.asleep, self.waiting = False, False
         self.sensor = self._new_sensor()        # its limit is what the resistor says again
+
+    def _clear_cmos(self):
+        """There is no coin cell: a diode pair feeds the clock from the standby rail or from a pin of its own in the battery connector.
+
+        Among what is lost is the choice "stay off when the power returns"; until the BIOS makes it again, the chipset powers on.
+        """
+        if not self.cleared:
+            self.cleared = True
+            self._event('sim', 'cmos_cleared')
 
     def _power_up(self, reason='start'):
         self.board = self.windows = None
@@ -271,7 +286,7 @@ class Sim:
             board = Board415(self.image, self.adc_code, self.power.told, [n[3:] for n in cfg if n.startswith('no_') and cfg[n]],
                              cfg['chipset_silent'],
                              {**self.values.table('t_'), **{n[6:]: cfg[n] for n in cfg if n.startswith('delay_')}},
-                             cfg['autostart'] and self.power.told, self.wiring, self.faults)
+                             lambda: self.cleared, self.wiring, self.faults)
         except Exception as error:                      # an unknown image can fail in any way; it is shown, never hidden
             self._crashed(error, 0)
             return
@@ -333,6 +348,8 @@ class Sim:
             if self.held != why:
                 self.held = why
                 self._power_down('held_' + why)
+                if why == 'button':
+                    self._clear_cmos()          # the same transistor pulls the reset of the clock
         elif self.held:
             if self.held_until is None:
                 self.held_until = self.now + RESET_RISE
@@ -435,6 +452,8 @@ class Sim:
             cfg['beyond'] = values.get('beyond', 0.0)
             self.battery.charge = cfg['charge'] + cfg['beyond']
             self.battery.full = self.battery.charge >= 100
+        if 'autostart' in values:
+            self.cleared = cfg['autostart']
         if 'battery' in changed:
             self.battery.awake = 0.0
         if 'battery' in changed or any(OWN.get(name) for name in changed):
@@ -469,6 +488,7 @@ class Sim:
     def _do_repower(self, action):
         """All power off and on again: the controller starts from its first instruction. Changed bytes stay changed."""
         self._power_down('repower')
+        self._clear_cmos()
         self._all_dark()
         self.charger = LiveCharger()
         self.power, self.whole = PowerPath(self.cfg, self.values), PowerPath.healthy(self.cfg, self.values)
@@ -839,6 +859,9 @@ class Sim:
                 if self.pc[1] and page_found(bytes(self.image)):
                     queue.append((AFTER_BOOT, 'acpi', 0))
             self.pc_queue = [(self.ticks + round(at / TICK), kind, value) for at, kind, value in queue]
+            if self.cleared:
+                self.cleared = False            # the BIOS has run; when exactly it writes this is not known
+                self._event('sim', 'cmos_set')
         self.last_reset = board.reset_line
         if self.pc_queue and self.pc_queue[0][0] <= self.ticks:
             _, kind, value = self.pc_queue.pop(0)
@@ -977,7 +1000,7 @@ class Sim:
         if self.asleep:
             return 1.5
         rest = self.cfg['rest_watts'] if self._lit('5VS') or self._lit('3VS') else 0.0
-        return max(0.3, rest + (self.cfg['cpu_watts'] if self._lit('CORE') else 0.0))
+        return max(0.3, rest + (self.cpu_draw if self._lit('CORE') else 0.0))
 
     def _physics(self):
         self.power.kicked = self.now if self.charger.kicked else self.power.kicked
@@ -1011,17 +1034,42 @@ class Sim:
         return round(self.heat) if self.cfg['heat_from_load'] else self.cfg['cpu_temp']
 
     @property
+    def _degrees_per_watt(self):
+        return 2.2 * (1.6 - 0.9 * min(1.0, self.fan / 3000))
+
+    @property
+    def cpu_draw(self):
+        """Watts the processor takes. At its limit it slows down until it no longer gets hotter; the firmware is not asked.
+
+        A temperature that is locked says nothing about the watts, so then it takes what a person has chosen.
+        """
+        watts = self.cfg['cpu_watts']
+        if self.cfg['heat_from_load'] and self.heat >= links.THROTTLE:
+            return min(watts, (links.THROTTLE - ROOM) / self._degrees_per_watt)
+        return watts
+
+    @property
     def heat_goal(self):
-        """Degrees at which the processor would stay with these watts and this fan."""
-        watts = self.cfg['cpu_watts'] if self.running and not self.asleep else 0.5
-        return 30 + 2.2 * watts * (1.6 - 0.9 * min(1.0, self.fan / 3000))
+        """Degrees at which the processor will stay with these watts and this fan."""
+        return min(links.THROTTLE, self._unchecked)
+
+    @property
+    def _unchecked(self):
+        """The same, if it did not slow down."""
+        return ROOM + self._degrees_per_watt * (self.cfg['cpu_watts'] if self.running and not self.asleep else 0.5)
 
     def _warm(self):
         """Watts of the processor make it hot, unless its temperature is locked. Simple and assumed."""
         if not self.cfg['heat_from_load']:
             self.heat = float(self.cfg['cpu_temp'])
+            if self.heat >= THERMTRIP and self.running and self._lit('CORE'):
+                self.board.note('chipset', 'thermal trip')      # neither the firmware nor Windows is asked
+                self.board.shut_down()
             return
-        self.heat = min(125.0, self.heat + (self.heat_goal - self.heat) * TICK / 12)
+        if self.heat < links.THROTTLE:
+            self.heat = min(links.THROTTLE, self.heat + (self._unchecked - self.heat) * TICK / 12)
+        else:
+            self.heat += (self.heat_goal - self.heat) * TICK / 12
         if self.board and self.ticks % 25 == 0:
             self.board.peci.temperature = self.cpu_degrees
 
@@ -1451,7 +1499,7 @@ class Sim:
         watts, doubt = self._watts(b)
         battery = self.battery
         out = dict(
-            t=round(self.now, 2), paused=self.paused, pause_reason=self.pause_reason, speed=self.speed, crash=self.crash,
+            t=round(self.now, 2), cleared=self.cleared, paused=self.paused, pause_reason=self.pause_reason, speed=self.speed, crash=self.crash,
             image=self.image_info, status=self.status(), cfg=dict(cfg), pins=pins,
             leds=dict(power=self.far('A0'), charging=1 - self.far('A1'), full=1 - self.far('A2'), light=int(self.light)) if b else
             dict(power=0, charging=0, full=0, light=0),

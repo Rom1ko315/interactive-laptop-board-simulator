@@ -54,9 +54,10 @@ class LiveCharger(Charger):
 
 
 class Board415(Laptop):
-    """``times``: ms of the supplies (values.py). ``faults``: what is broken in them (rails.py). ``halt_on_access``: stop after the next pin change or transfer."""
+    """``times``: ms of the supplies (values.py). ``faults``: what is broken in them (rails.py). ``halt_on_access``: stop after the next pin change or transfer.
+    ``autostart``: asked whenever the chipset gets its supply: does it power on by itself?"""
 
-    def __init__(self, image, code, adapter, missing=(), chipset_silent=False, times=None, autostart=False,
+    def __init__(self, image, code, adapter, missing=(), chipset_silent=False, times=None, autostart=lambda: False,
                  wiring=None, faults=None):
         self.wiring = wiring or Wiring()
         self.told = {}
@@ -310,8 +311,7 @@ class Board415(Laptop):
             self.era += 1
             if rsmrst:
                 self.later(self.tree.times['t_espi'] / 1000, self._espi_up)
-                if self.autostart and not self.chipset_silent:
-                    self.autostart = False
+                if self.autostart() and not self.chipset_silent:
                     self.later(self.tree.times['t_autostart'] / 1000, self._start_by_itself)
             else:
                 self.io[ESPI_READY] = self.io[ESPI_SUS_WARN] = 0
@@ -505,7 +505,7 @@ class Board415(Laptop):
                 self.later(FORCE_OFF, lambda: self._force_off(mine))
 
     def _start_by_itself(self):
-        if self.chipset_silent:                 # it fell silent after this was planned
+        if self.chipset_silent or self._s4:     # it fell silent after this was planned, or the button was faster
             return
         self.note('chipset', 'autostart')
         self._chipset_signals(0, 1, 0)

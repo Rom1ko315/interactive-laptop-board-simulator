@@ -63,7 +63,7 @@ const adr = (x, n = 5) => x === null || x === undefined ? '—' : '0x' + hex(x, 
 const bound = [];
 function check(option, text, title) {
   const box = h('input', { type: 'checkbox', onchange: () => set({ [option]: box.checked }) });
-  bound.push(c => { box.checked = c[option]; });
+  bound.push((c, s) => { box.checked = option === 'autostart' ? s.cleared : c[option]; });         /* the laptop itself changes this one */
   return h('label', { class: 'check', title }, box, h('span', {}, text));
 }
 function slider(option, text, min, max, step, show) {
@@ -212,7 +212,7 @@ function left() {
   return h('div', { class: 'column' },
     h('section', { class: 'card' }, h('div', { class: 'head' }, h('h2', {}, U.scenarios.title), tags('fw own')),
       h('div', { class: 'scen', id: 'scen' }), h('div', { class: 'caption hide', id: 'caption', role: 'status' })),
-    named('powerCard', card)(p.title, 'own', check('adapter', p.adapter), check('lid', p.lid), check('autostart', p.autostart),
+    named('powerCard', card)(p.title, 'own', check('adapter', p.adapter), check('lid', p.lid), check('autostart', p.autostart, p.autostart_hint),
       h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'main', onclick: () => act('power', { seconds: 0.2 }) }, p.press),
         h('button', { id: 'os_shutdown', title: p.os, onclick: () => act('os', { what: 'shutdown' }) }, p.shutdown),
         h('button', { id: 'os_reboot', title: p.os, onclick: () => act('os', { what: 'reboot' }) }, p.reboot),
@@ -481,9 +481,9 @@ function fromHash() { try { offer(unpack(location.hash.slice(5))); } catch { toa
 let offered = null;                             // a run that waits for "replay"; it survives a change of the language
 function offer(run) {
   const s = U.share;
-  if (!/^x415sim-[1-6]$/.test(run?.format) || !Array.isArray(run.actions)) return toast(s.bad);
+  if (!/^x415sim-[1-7]$/.test(run?.format) || !Array.isArray(run.actions)) return toast(s.bad);
   offered = run; const other = run.sha256 && st?.image && run.sha256 !== st.image.sha256, away = () => { offered = null; e.remove(); };
-  const e = h('div', { class: 'banner row' }, h('span', { class: 'grow' }, fmt(s.found, count(run.actions.filter(a => a[1]?.do !== 'lost').length)), ' ', other ? fmt(s.other, run.version || '?') + ' ' : '', run.board && run.board !== S.board.fingerprint ? s.other_board + ' ' : '', !/-[56]$/.test(run.format) ? s.older + ' ' : '', run.complete === false ? s.incomplete : ''),
+  const e = h('div', { class: 'banner row' }, h('span', { class: 'grow' }, fmt(s.found, count(run.actions.filter(a => a[1]?.do !== 'lost').length)), ' ', other ? fmt(s.other, run.version || '?') + ' ' : '', run.board && run.board !== S.board.fingerprint ? s.other_board + ' ' : '', !/-7$/.test(run.format) ? s.older + ' ' : '', run.complete === false ? s.incomplete : ''),
     h('button', { class: 'main', onclick: () => { act('replay', { options: run.options || {}, actions: run.actions, complete: run.complete !== false }); away(); open('bench'); } }, s.play), h('button', { 'aria-label': U.names.card.close, onclick: away }, '✕'));
   $.notice.replaceChildren(e);
 }

@@ -187,6 +187,8 @@
   "resistor": "Resistor changed, the board was restarted",
   "unfed": "All power lost",
   "empty": "Battery empty",
+  "cmos_cleared": "The RTC lost its supply or was reset: CMOS is cleared, so the laptop will power on by itself from the adapter",
+  "cmos_set": "The BIOS has run and saved its settings: from now on the adapter alone will not turn the laptop on",
   "standby_lost": "The firmware released its own power hold (B4 = 0), EC unpowered",
   "woken": "The laptop woke up",
   "sleep": "Windows went to sleep",
@@ -219,7 +221,8 @@
   "saw the button": "PCH: power button seen",
   "saw the button and did not answer": "PCH: not responding",
   "forced off": "PCH: button held for 4 s, shutting down",
-  "autostart": "PCH: powering on because the adapter is connected",
+  "autostart": "PCH: powering on by itself, because CMOS is cleared and the adapter is connected",
+  "thermal trip": "The CPU is at 130 °C: thermal trip. It stops by itself, and the PCH turns the laptop off without asking the firmware",
   "PWROK fell": "PCH_PWROK went low: the PCH immediately asserted platform reset"
  },
  "ui": {
@@ -276,7 +279,8 @@
    "watts": "Board power rating",
    "watts_hint": "This is a resistor divider on the board. The firmware reads it once, so the board will restart.",
    "watts_unit": "W",
-   "autostart": "Power on when the adapter is connected (the real board does this)",
+   "autostart": "CMOS cleared: the laptop will power on by itself when the adapter is connected",
+   "autostart_hint": "The real board does this once. There is no coin cell: the battery keeps the clock and the BIOS settings. Remove both the battery and the adapter, or hold the button too long, and CMOS is cleared. After the first start the mark goes out by itself.",
    "press": "⏻ Press the power button",
    "os": "What happens next is up to Windows, which is simplified here"
   },
@@ -374,7 +378,7 @@
     "held@X415EA.308": "This build did not turn the rails off in 15 seconds of holding",
     "held@X415EA.309": "This build did not turn the rails off in 15 seconds of holding",
     "rewound": "Rewound. Everything will repeat by itself as long as you do not touch anything",
-    "byte_on": "The laptop powers on by itself: the adapter is connected",
+    "byte_on": "The laptop powers on by itself: CMOS is cleared and the adapter is connected",
     "byte_before": "G pressed: everything is normal so far",
     "byte_changed": "One byte of the key table is changed while the code is running",
     "byte_after": "The same key pressed again"
@@ -996,7 +1000,7 @@
    "long": "The run is too long for a link. Save it as a file.",
    "incomplete": "The run is too long: only its beginning was recorded.",
    "open": "Open run",
-   "older": "The run was recorded by an earlier version of the simulator, which calculated rails, currents and PCH timing differently. It will open, but it may play out differently.",
+   "older": "The run was recorded by an earlier version of the simulator, which calculated rails, currents and PCH behavior differently. It will open, but it may play out differently.",
    "menu": "Run and names"
   },
   "crash": {
@@ -1147,7 +1151,8 @@
     "flat": "the curve is nearly flat here: 10 mV is {}% of charge. Voltage cannot tell you the charge here, so the charge moves in large steps",
     "sum": "both cells are locked, and the voltage is their sum. Unlock a cell and it will move",
     "held": "the charger regulates at {} mV and will not go higher, however much the charge grows",
-    "throttle": "a real CPU starts throttling itself at about {} °C. The model does not do this",
+    "throttle": "the CPU has reached its limit and throttles itself: it now draws {} W. The firmware has no part in this",
+    "too_hot": "the temperature is locked, as if the heatsink had come off. From 100 °C a real CPU throttles as hard as it can, and at about 130 °C it stops by itself and the PCH turns the laptop off, without the EC firmware",
     "stopped_no_battery": "no charge current: there is no battery",
     "stopped_no_adapter": "no charge current: the charger does not accept the adapter",
     "stopped_ilim": "no charge current: the current limit on ILIM is zero",
@@ -1815,7 +1820,7 @@
   ],
   [
    "own",
-   "The CPU heats up from its own power draw: the temperature is a rough calculation from watts and fan speed. If you lock it, it stays where it is. The modeled CPU cannot throttle itself when it overheats."
+   "The CPU heats up from its own power draw: the temperature is a rough calculation from watts and fan speed. At 100 °C the CPU throttles itself: it takes only as many watts as the cooling can carry away. If you lock the temperature, it stays where it is, and the watts no longer depend on it. At 130 °C the CPU stops by itself and the PCH turns the laptop off: according to the Intel datasheet for these processors the trip point is approximately 130 °C. According to the boardview, the THERMTRIP# line does not reach the EC, so the firmware has no part in it. How quickly all this happens is assumed."
   ],
   [
    "own",
@@ -1863,7 +1868,7 @@
   ],
   [
    "meas",
-   "The board powers on by itself when the adapter is connected. The owner has confirmed this. It is also on by default on the bench, as a checkbox on the “Power” card. In the scenarios and tests that begin with the adapter already connected and the laptop off, it is off: there a hand presses the button."
+   "The board powers on by itself from the adapter only while CMOS is cleared. This is the owner's experience with ASUS laptops, and nothing on the bench contradicts it: in two captures the battery had just been connected, and during the measurements there was no battery. For a third capture this was not written down. According to the boardview there is no coin cell: a diode pair feeds the RTC from +3VA or from a separate pin of the battery connector. So CMOS is cleared when both the battery and the adapter are gone, or after a very long button hold. Once the BIOS has started, the adapter alone no longer turns the laptop on. The bench begins with CMOS cleared, as after the chip has been programmed; the checkbox is on the “Power” card. The scenarios that begin with a press of the button begin with CMOS intact. Two things are assumed: here CMOS is lost at once, without the reserve of the capacitors, and the BIOS saves its settings in the first moment of the start."
   ],
   [
    "own",

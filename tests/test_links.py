@@ -95,7 +95,7 @@ class AtRest(unittest.TestCase):
         words, source = STRINGS['ui']['own'], (ROOT / 'x415sim' / 'core' / 'links.py').read_text('utf-8')
         self.assertEqual(set(words['lock']['argues']), set(links.LOCKS))
         self.assertEqual(set(words['rows']), set(links.MOVES))
-        codes = {'sum', 'below', 'above', 'held', 'flat', 'throttle', 'stopped_other'} | {'stopped_' + c for c in ('no_battery', 'no_adapter', 'ilim', 'full', 'forbidden', 'no_order', 'watchdog')}
+        codes = {'sum', 'below', 'above', 'held', 'flat', 'throttle', 'too_hot', 'stopped_other'} | {'stopped_' + c for c in ('no_battery', 'no_adapter', 'ilim', 'full', 'forbidden', 'no_order', 'watchdog')}
         self.assertEqual(set(words['notes']), codes)
         self.assertTrue(all(f"'{code.removeprefix('stopped_')}'" in source for code in codes))
 
@@ -239,7 +239,9 @@ class Running(unittest.TestCase):
         move(sim, 'cpu_watts', 40)
         sim.advance(6)
         self.assertGreater(sim.cpu_degrees, cold + 15)
-        self.assertEqual(note(sim, 'cpu_temp'), 'throttle')
+        self.assertIsNone(note(sim, 'cpu_temp'))            # still below its limit
+        sim.advance(24)
+        self.assertEqual((sim.cpu_degrees, note(sim, 'cpu_temp')), (100, 'throttle'))
         move(sim, 'cpu_temp', 45)
         sim.advance(6)
         self.assertEqual((sim.cpu_degrees, shown(sim, 'cpu_temp')), (45, 45))

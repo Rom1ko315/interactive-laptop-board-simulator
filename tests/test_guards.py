@@ -50,9 +50,10 @@ class Guards(unittest.TestCase):
         self.assertNotEqual(sim.status()['code'], 'held_button')
         sim.advance(1)
         self.assertEqual(sim.status()['code'], 'held_button')
+        self.assertTrue(sim.cleared)
         sim.do({'do': 'power', 'down': False})
         sim.advance(2)
-        self.assertEqual(sim.status()['code'], 'standby')
+        self.assertEqual(sim.status()['code'], 'on')        # CMOS was cleared with it, so the adapter starts the laptop
 
     def test_nobody_at_a_raw_address(self):
         """No answer is bit 20; bit 08 would mean a broken bus."""

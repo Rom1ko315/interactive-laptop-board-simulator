@@ -264,10 +264,10 @@ class Noticed(unittest.TestCase):
     def test_adapter_volts_without_a_battery(self):
         sim = running(battery='none')
         sim.do(put(source_volts=10.0))
-        self.assertEqual(sim.status()['code'], 'no_power')
+        self.assertEqual((sim.status()['code'], sim.cleared), ('no_power', True))
         sim.do(put(source_volts=19.0))
         sim.advance(2.3)
-        self.assertEqual(sim.status()['code'], 'standby')
+        self.assertEqual(sim.status()['code'], 'on')        # nothing has kept CMOS, so the adapter starts the laptop
 
     def test_power_follows_the_volts(self):
         low, high = running(source_volts=18.0), running(source_volts=21.0)
@@ -279,8 +279,12 @@ class Noticed(unittest.TestCase):
         sim.do(put(source_manual=True, source_watts=5.0))
         sim.advance(0.5)
         self.assertEqual((sim.source, sim.status()['code'], sim.power.trips), ('tripped', 'no_power', 1))
-        sim.advance(3.3)
-        self.assertEqual(sim.status()['code'], 'standby')
+        seen = set()                            # nothing keeps CMOS, so each time the adapter starts the laptop and gives in again
+        for _ in range(100):
+            sim.advance(0.1)
+            seen.add(sim.status()['code'])
+        self.assertLessEqual({'standby', 'no_power'}, seen)
+        self.assertGreater(sim.power.trips, 1)
 
     def test_battery_helps_only_when_the_firmware_allows_it(self):
         for charge, helps in ((60, True), (30, False)):

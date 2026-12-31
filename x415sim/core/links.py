@@ -23,7 +23,7 @@ SENSORS = {'shunt_in': 'shunt_in_r', 'shunt_bat': 'shunt_bat_r'}
 CELLS = ('cell1', 'cell2')
 # name: (low, high, whole numbers only). A sensor is moved in the numbers of the chip, which believes in 10 milliohm
 MOVES = {'source_volts': (0, 30, False), 'source_watts': (0, 300, False), 'cpu_watts': (0, 150, False), 'rest_watts': (0, 100, False),
-         'cpu_temp': (0, 125, True), 'charge': (0, 100, False), 'volts': (0, 20000, False), 'cell1': (0, 5000, False), 'cell2': (0, 5000, False),
+         'cpu_temp': (0, 130, True), 'charge': (0, 100, False), 'volts': (0, 20000, False), 'cell1': (0, 5000, False), 'cell2': (0, 5000, False),
          'battery_temp': (-20, 90, True), 'ask_current': (0, 0xFFFF, True), 'ask_voltage': (0, 0xFFFF, True), 'charge_current': (0, 10000, True),
          'shunt_in': (0, 20000, False), 'shunt_bat': (-20000, 20000, False), 'gauge': (-20000, 20000, True),
          'shunt_in_r': (1, 100, False), 'shunt_bat_r': (1, 100, False)}
@@ -31,7 +31,7 @@ NEARLY = 0.5                    # mV: closer than this two voltages look the sam
 GESTURE = 250                   # ticks: a slider that comes back within so long comes back to the same place
 JUST_ABOVE, JUST_BELOW = 0.001, 99.999          # per cent: the two ends of a pack that works
 FLAT = 3.0                      # mV for one per cent: where the curve is flatter, volts say little about the charge
-THROTTLE = 100                  # degrees: about here a real processor slows itself down; the model has no such thing
+THROTTLE = 100                  # degrees: here the processor slows itself down, by itself
 SEEN = {'charge': 0.1, 'cpu_temp': 1.0}         # so much must a row move to be noticed; the others 2 mV or mA
 
 
@@ -216,8 +216,11 @@ def _notes(sim):
         out[place] = ['held', hold]
     elif ours and slope(battery.level) < FLAT:
         out[place] = ['flat', round(10 / slope(battery.level))]
-    if cfg['heat_from_load'] and sim.heat_goal > THROTTLE:
-        out['cpu_temp'] = ['throttle', THROTTLE]
+    if not cfg['heat_from_load']:
+        if cfg['cpu_temp'] >= THROTTLE:
+            out['cpu_temp'] = ['too_hot', None]
+    elif sim.cpu_draw < cfg['cpu_watts']:
+        out['cpu_temp'] = ['throttle', round(sim.cpu_draw, 1)]
     if cfg['charge_manual'] and cfg['charge_current'] and not sim.charging:
         out['charge_current'] = ['stopped_' + (why_no_charge(sim) or 'other'), None]
     return out

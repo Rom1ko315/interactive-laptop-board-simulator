@@ -247,7 +247,7 @@
   "t_autostart": {
    "name": "PM_RSMRST# → PCH powers the laptop on by itself, because of the adapter",
    "unit_name": "ms",
-   "note": "fitted to a capture, no later than 330. The owner has confirmed that the board powers on by itself when the adapter is connected"
+   "note": "fitted to a capture, no later than 330. The board does this only while CMOS is cleared"
   },
   "t_2v5_up": {
    "name": "1.2V_ON → +2.5V rises",

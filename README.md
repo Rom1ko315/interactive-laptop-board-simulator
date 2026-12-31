@@ -86,6 +86,8 @@ In the neighbouring project the same IT5125E on this very board runs **PROGAR**,
 > | **Codex** | GPT-6.3 Astra | attacked the physics again and again and found most of its bugs; proofread the English, 280 remarks; planted bugs our tests missed; found a hidden branch in the firmware from its code alone; read the keyboard video frame by frame |
 > | **Antigravity** | Gemini 4 Neon | reviewed the page through the eyes of a newcomer; found the swapped battery cells; listened to the owner's voice on the video |
 > | | Gemini 4 Carbon | judged the whole: what is strong, what to drop, where more modelling could no longer be checked; second proofreading of the English |
+>
+> 📊 Tokens, models, hours and every task: **[docs/STATS.md](docs/STATS.md)**
 
 ## Improving it with an AI agent
 
@@ -189,6 +191,8 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 > | **Codex** | GPT-6.3 Astra | раз за разом проверял физику и нашёл большинство ошибок; вычитал английский, 280 замечаний; подсаживал ошибки, которых не ловили наши тесты; по одному коду нашёл скрытую ветку прошивки; разобрал видео с клавиатурой по кадрам |
 > | **Antigravity** | Gemini 4 Neon | смотрел на страницу глазами новичка; нашёл перепутанные банки батареи; разобрал голос владельца на видео |
 > | | Gemini 4 Carbon | оценил целое: что сильное, что убрать, где дальше моделировать уже нечем проверить; вторая вычитка английского |
+>
+> 📊 Токены, модели, часы и каждое задание: **[docs/STATS.md](docs/STATS.md#ru)**
 
 ## Как доработать под себя с помощью ИИ-агента
 

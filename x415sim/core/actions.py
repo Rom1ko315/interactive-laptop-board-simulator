@@ -42,7 +42,7 @@ OPTIONS = {
     'chipset_silent': (False, bool, None), 'autostart': (True, bool, None),
     'computer': ('windows', str, ('none', 'bios', 'windows')),
     'acpi': (True, bool, None),
-    'lid': (False, bool, None), 'keyboard': ('14', str, ('14', '15')), 'cpu_temp': (52, int, (0, 125)), 'heat_from_load': (True, bool, None), 'cpu_silent': (False, bool, None),
+    'lid': (False, bool, None), 'keyboard': ('14', str, ('14', '15')), 'cpu_temp': (52, int, (0, 130)), 'heat_from_load': (True, bool, None), 'cpu_silent': (False, bool, None),
     'finger_on_fan': (False, bool, None),
 }
 DEFAULTS = {name: option[0] for name, option in OPTIONS.items()}

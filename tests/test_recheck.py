@@ -251,6 +251,15 @@ class Time(unittest.TestCase):
         sim.advance(0.1)
         after(sim, 1.0, battery='none')
         after(sim, 3.0, adapter=True)
+        self.assertEqual((sim.board.source.get('B3', 1), sim.running), (1, True))       # without any power CMOS is cleared: it starts, but not by the button
+        self.assertEqual([e['what'] for e in sim.events if e['what'] in ('saw the button', 'autostart')], ['autostart'])
+        sim = Sim(STRINGS, IMAGE, adapter=False, charge=55)
+        sim.advance(4)
+        sim.do({'do': 'power', 'seconds': 0.2})
+        sim.advance(0.1)
+        after(sim, 1.0, battery='none')
+        after(sim, 0.1, battery='ok')
+        after(sim, 3.0, chipset_silent=True, adapter=True)                  # a chipset that starts nothing itself
         self.assertEqual((sim.board.source.get('B3', 1), sim.running), (1, False))
 
     def test_11_a_reset_keeps_both_its_times(self):

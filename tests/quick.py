@@ -11,7 +11,7 @@ import time
 import unittest
 
 ENVIRONMENT = 'X415SIM_FIRMWARE'
-MODULES = ('simulator', 'findings', 'power', 'rails', 'guards', 'charger', 'windows', 'physics', 'recheck', 'timeline', 'links', 'page', 'browser', 'invariants')
+MODULES = ('simulator', 'findings', 'power', 'rails', 'guards', 'charger', 'windows', 'physics', 'recheck', 'timeline', 'links', 'cmos', 'heat', 'page', 'browser', 'invariants')
 LONG = ('passport_of_this', 'whole_recording', 'windows_reads', 'other_builds', 'every_tick', 'keeps_silent', 'invariants', 'coincidence', 'battery_values', 'does_not_depend', 'firmware_stops', 'fan_is', 'recordings')
 
 
