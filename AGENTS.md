@@ -36,6 +36,7 @@ If you have no file, ask the person for one. `python -m tests.quick` runs withou
 | `x415sim/core/api.py`, `work.py`, `pace.py` | questions and answers without HTTP; long work; the pace of the clock |
 | `x415sim/server.py` | HTTP on 127.0.0.1 around that layer |
 | `x415sim/browser.py`, `web/worker.js`, `web/site.js`, `tools/build_site.py` | the version that runs inside a browser, without a server |
+| `.github/workflows/pages.yml` | after a push to `main`: the tests that need no firmware, then the site on [GitHub Pages](https://rom1ko315.github.io/interactive-laptop-board-simulator/) |
 | `x415sim/web/` | the page. Only `site.js`, `worker.js` and `old.js` belong to the browser version alone |
 | `x415sim/board_values.json` | numbers of this board: expected, measured, date, origin |
 | `x415sim/strings_*.json`, `signals_*.json`, `board_words_*.json` | every word on the page, English and Russian |

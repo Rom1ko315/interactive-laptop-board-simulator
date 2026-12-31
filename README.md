@@ -9,6 +9,8 @@
 
 The board is an ASUS X415EA. The firmware is not imitated: the original 128 KB program of the ITE IT5125E controller runs instruction by instruction. It decides when to charge, what to switch on and what each key means. Everything around it is a model you can touch: battery, adapter, charger, power rails, keyboard, fan. One small Python program, no installation, no packages, nothing leaves your computer.
 
+> ▶️ **Run it in your browser, nothing to install → [open »](https://rom1ko315.github.io/interactive-laptop-board-simulator/)** You will need a BIOS file from the ASUS website, [where to get it](#start-en)
+>
 > ⬇️ **Download (zip, no install, needs Python 3.10+) → [latest release »](https://github.com/Rom1ko315/interactive-laptop-board-simulator/releases/latest)**
 >
 > 🧪 **Checked against a real board:** three logic analyser recordings of an ASUS X415EA, 14,098 lines. The simulator repeats 14,096 of them when the battery and the charger answer as recorded, and 14,089 when our own model answers. [What this does and does not prove](#checked-en)
@@ -32,7 +34,13 @@ The board is an ASUS X415EA. The firmware is not imitated: the original 128 KB p
 
 ![Circuit and rails: every voltage, a multimeter and faults to create](docs/screenshots/en-board.png)
 
+<a id="start-en"></a>
+
 ## Start
+
+**In the browser.** Get a BIOS file from the [ASUS X415EA page](https://www.asus.com/supportonly/x415ea/helpdesk_bios/), open [the simulator](https://rom1ko315.github.io/interactive-laptop-board-simulator/) and drop the zip on it. Version 305 or 300 is the best choice. The file stays in your browser. About 13 MB are loaded the first time.
+
+**On your computer**, about one and a half times faster:
 
 1. Download the zip from the [latest release](https://github.com/Rom1ko315/interactive-laptop-board-simulator/releases/latest) and unpack it.
 2. In that folder run `python run.py --open`. The page opens at `http://127.0.0.1:8810`.
@@ -40,7 +48,7 @@ The board is an ASUS X415EA. The firmware is not imitated: the original 128 KB p
 
 Nothing here writes to your laptop: files are only read.
 
-**Without Python.** The same page also runs entirely inside a browser: Python itself is loaded into the page (Pyodide), and your BIOS file still goes nowhere. Build that folder with `python tools/build_site.py --pyodide <archive>` and put it on any web server. The answers are the same, the speed is about one and a half times lower. Checked in Chrome, Edge and Firefox on Windows, not in Safari or on a phone.
+**How the browser version works.** Python itself is loaded into the page (Pyodide), so there is no server that could see your file. The answers are the same. To have your own copy, build the folder with `python tools/build_site.py --pyodide <archive>` and put it on any web server. Checked in Chrome, Edge and Firefox on Windows, not in Safari or on a phone.
 
 <a id="checked-en"></a>
 
@@ -104,6 +112,8 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 
 Плата — ASUS X415EA. Прошивка не изображается: родная программа контроллера ITE IT5125E, 128 КБ, выполняется команда за командой. Она решает, когда заряжать, что включать и какая клавиша что печатает. Всё вокруг — модель, которую можно трогать: батарея, блок, зарядник, питания, клавиатура, вентилятор. Одна небольшая программа на Python, без установки и пакетов, наружу ничего не отправляется.
 
+> ▶️ **Запустить прямо в браузере, ничего не устанавливая → [открыть »](https://rom1ko315.github.io/interactive-laptop-board-simulator/?lang=ru)** Понадобится файл BIOS с сайта ASUS, [где взять](#start-ru)
+>
 > ⬇️ **Скачать (zip, без установки, нужен Python 3.10+) → [последний релиз »](https://github.com/Rom1ko315/interactive-laptop-board-simulator/releases/latest)**
 >
 > 🧪 **Сверено с настоящей платой:** три записи логического анализатора с ASUS X415EA, 14 098 строк. Симулятор повторяет 14 096, когда батарея и зарядник отвечают записанным, и 14 089, когда отвечает наша модель. [Что это доказывает, а что нет](#checked-ru)
@@ -127,7 +137,13 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 
 ![Схема и питания: все напряжения, мультиметр и поломки на выбор](docs/screenshots/ru-board.png)
 
+<a id="start-ru"></a>
+
 ## Как запустить
+
+**В браузере.** Скачайте BIOS со [страницы ASUS X415EA](https://www.asus.com/supportonly/x415ea/helpdesk_bios/), откройте [симулятор](https://rom1ko315.github.io/interactive-laptop-board-simulator/?lang=ru) и бросьте архив на страницу. Лучше всего версия 305 или 300. Файл остаётся в вашем браузере. В первый раз загрузится около 13 МБ.
+
+**На компьютере**, примерно в полтора раза быстрее:
 
 1. Скачайте zip из [последнего релиза](https://github.com/Rom1ko315/interactive-laptop-board-simulator/releases/latest) и распакуйте.
 2. В этой папке выполните `python run.py --open`. Откроется `http://127.0.0.1:8810`, русский язык включается справа вверху.
@@ -135,7 +151,7 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 
 В ваш ноутбук ничего не записывается: файлы только читаются.
 
-**Без Python.** Та же страница целиком работает и в браузере: Python загружается прямо в неё (Pyodide), а файл BIOS по-прежнему никуда не уходит. Папку для сайта собирает `python tools/build_site.py --pyodide <архив>`, подойдёт любой веб-сервер. Ответы те же, скорость примерно в полтора раза ниже. Проверено в Chrome, Edge и Firefox на Windows, в Safari и на телефоне — нет.
+**Как работает версия для браузера.** Python загружается прямо в страницу (Pyodide), поэтому сервера, который мог бы увидеть ваш файл, просто нет. Ответы те же. Для своей копии соберите папку командой `python tools/build_site.py --pyodide <архив>`, подойдёт любой веб-сервер. Проверено в Chrome, Edge и Firefox на Windows, в Safari и на телефоне — нет.
 
 <a id="checked-ru"></a>
 
