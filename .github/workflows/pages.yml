@@ -1,0 +1,44 @@
+# Builds the simulator as a static site and puts it on GitHub Pages. No firmware here: a visitor brings a BIOS file.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['x415sim/**', 'ec_emulator/**', 'tests/**', 'tools/**', 'LICENSE', 'THIRD-PARTY.md', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PYODIDE: 314.0.8      # the same number stands in tools/build_site.py, which also checks the fingerprints of the files
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Tests that need no firmware
+        run: python -m tests.quick
+      - name: Build the site
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/pyodide.tar.bz2" "https://github.com/pyodide/pyodide/releases/download/$PYODIDE/pyodide-core-$PYODIDE.tar.bz2"
+          python tools/build_site.py --pyodide "$RUNNER_TEMP/pyodide.tar.bz2" --out "$RUNNER_TEMP/site"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deployment
+        uses: actions/deploy-pages@v5
