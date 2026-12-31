@@ -19,24 +19,6 @@ The board is an ASUS X415EA. The firmware is not imitated: the original 128 KB p
 
 ![The bench: the laptop, its values and the talk on the bus](docs/screenshots/en-bench.png)
 
-<a id="ai-en"></a>
-
-> ## 🤖 This would not exist without today's AI models
->
-> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
->
-> **Claude Code, Codex and Antigravity** worked on it together with one laptop repairer:
->
-> | Who | Model | What it did |
-> |---|---|---|
-> | **The owner** | a human :) | the idea, the laptop, the soldering, every recording and measurement, flashing the chip, every decision |
-> | **Claude Code** | Claude Opus 5.6 | led the work: the simulator, its physics, the page, its English text, the version that runs inside a browser, the tests, the blind exams, and the clean firmware image that repaired the laptop |
-> | | Claude Fable 5.2 | reviewed the hardware against datasheets; compared the simulator with the recordings line by line; compiled the glossary of terms |
-> | | Claude Sonnet 5.6 | translated the notes on experiments with a live board |
-> | **Codex** | GPT-6.3 Astra | attacked the physics again and again and found most of its bugs; proofread the English, 280 remarks; planted bugs our tests missed; found a hidden branch in the firmware from its code alone; read the keyboard video frame by frame |
-> | **Antigravity** | Gemini 4 Neon | reviewed the page through the eyes of a newcomer; found the swapped battery cells; listened to the owner's voice on the video |
-> | | Gemini 4 Carbon | judged the whole: what is strong, what to drop, where more modelling could no longer be checked; second proofreading of the English |
-
 ## What you can do
 
 - **Change one byte of the firmware and see another letter appear** on the keyboard. A live hex editor, on a running controller.
@@ -79,6 +61,24 @@ The laptop arrived without sound and typed wrong letters. Its chip held the firm
 
 In the neighbouring project the same IT5125E on this very board runs **PROGAR**, our own first-person shooter: walls, enemies, collisions and keys are computed by the keyboard controller in its own memory, while the stock firmware keeps doing its job next to it. The Core i3 computes nothing for the game, it only puts the finished picture on the screen. [Video and how it works »](https://github.com/Rom1ko315/ite-ec-emulator/blob/main/progar/README.md)
 
+<a id="ai-en"></a>
+
+> ## 🤖 This would not exist without today's AI models
+>
+> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
+>
+> **Claude Code, Codex and Antigravity** worked on it together with one laptop repairer:
+>
+> | Who | Model | What it did |
+> |---|---|---|
+> | **The owner** | a human :) | the idea, the laptop, the soldering, every recording and measurement, flashing the chip, every decision |
+> | **Claude Code** | Claude Opus 5.6 | led the work: the simulator, its physics, the page, its English text, the version that runs inside a browser, the tests, the blind exams, and the clean firmware image that repaired the laptop |
+> | | Claude Fable 5.2 | reviewed the hardware against datasheets; compared the simulator with the recordings line by line; compiled the glossary of terms |
+> | | Claude Sonnet 5.6 | translated the notes on experiments with a live board |
+> | **Codex** | GPT-6.3 Astra | attacked the physics again and again and found most of its bugs; proofread the English, 280 remarks; planted bugs our tests missed; found a hidden branch in the firmware from its code alone; read the keyboard video frame by frame |
+> | **Antigravity** | Gemini 4 Neon | reviewed the page through the eyes of a newcomer; found the swapped battery cells; listened to the owner's voice on the video |
+> | | Gemini 4 Carbon | judged the whole: what is strong, what to drop, where more modelling could no longer be checked; second proofreading of the English |
+
 ## Improving it with an AI agent
 
 The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explains the parts, the rules and the checks. Good first tasks: put your own measurements into `board_values.json`, add a firmware of the same family, teach it another board.
@@ -113,24 +113,6 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 > ⚠️ **Независимый проект, с ASUS не связан и ею не одобрен.** ASUS — товарный знак владельца, назван только для указания модели. Прошивки здесь нет — см. [права и ограничения](#note-ru).
 
 ![Стенд: ноутбук, его значения и разговор на шине](docs/screenshots/ru-bench.png)
-
-<a id="ai-ru"></a>
-
-> ## 🤖 Без современных нейросетей этого бы не было
->
-> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и дающими настолько безграничные возможности, такие как это».* (владелец)
->
-> Над проектом вместе с одним мастером по ноутбукам работали **Claude Code, Codex и Antigravity**:
->
-> | Кто | Модель | Что сделал |
-> |---|---|---|
-> | **Владелец** | человек :) | идея, ноутбук, пайка, все записи и замеры, прошивка чипа, все решения |
-> | **Claude Code** | Claude Opus 5.6 | вёл работу: симулятор, физика, страница и её английский текст, версия для браузера, тесты, экзамены вслепую и чистый образ, который починил ноутбук |
-> | | Claude Fable 5.2 | проверил железо по даташитам; сверил симулятор с записями строка за строкой; составил словарь терминов |
-> | | Claude Sonnet 5.6 | перевёл заметки об опытах на живой плате |
-> | **Codex** | GPT-6.3 Astra | раз за разом проверял физику и нашёл большинство ошибок; вычитал английский, 280 замечаний; подсаживал ошибки, которых не ловили наши тесты; по одному коду нашёл скрытую ветку прошивки; разобрал видео с клавиатурой по кадрам |
-> | **Antigravity** | Gemini 4 Neon | смотрел на страницу глазами новичка; нашёл перепутанные банки батареи; разобрал голос владельца на видео |
-> | | Gemini 4 Carbon | оценил целое: что сильное, что убрать, где дальше моделировать уже нечем проверить; вторая вычитка английского |
 
 ## Что можно делать
 
@@ -173,6 +155,24 @@ The repository is meant to be changed by an agent. [AGENTS.md](AGENTS.md) explai
 ## На этом же чипе идёт шутер в духе Doom
 
 В соседнем проекте тот же IT5125E на этой самой плате выполняет **PROGAR**, нашу собственную игру: стены, врагов, столкновения и клавиши считает контроллер клавиатуры в своей памяти, а штатная прошивка рядом продолжает работать. Core i3 для игры ничего не считает, только выводит готовую картинку на экран. [Видео и как это устроено »](https://github.com/Rom1ko315/ite-ec-emulator/blob/main/progar/README.md)
+
+<a id="ai-ru"></a>
+
+> ## 🤖 Без современных нейросетей этого бы не было
+>
+> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и дающими настолько безграничные возможности, такие как это».* (владелец)
+>
+> Над проектом вместе с одним мастером по ноутбукам работали **Claude Code, Codex и Antigravity**:
+>
+> | Кто | Модель | Что сделал |
+> |---|---|---|
+> | **Владелец** | человек :) | идея, ноутбук, пайка, все записи и замеры, прошивка чипа, все решения |
+> | **Claude Code** | Claude Opus 5.6 | вёл работу: симулятор, физика, страница и её английский текст, версия для браузера, тесты, экзамены вслепую и чистый образ, который починил ноутбук |
+> | | Claude Fable 5.2 | проверил железо по даташитам; сверил симулятор с записями строка за строкой; составил словарь терминов |
+> | | Claude Sonnet 5.6 | перевёл заметки об опытах на живой плате |
+> | **Codex** | GPT-6.3 Astra | раз за разом проверял физику и нашёл большинство ошибок; вычитал английский, 280 замечаний; подсаживал ошибки, которых не ловили наши тесты; по одному коду нашёл скрытую ветку прошивки; разобрал видео с клавиатурой по кадрам |
+> | **Antigravity** | Gemini 4 Neon | смотрел на страницу глазами новичка; нашёл перепутанные банки батареи; разобрал голос владельца на видео |
+> | | Gemini 4 Carbon | оценил целое: что сильное, что убрать, где дальше моделировать уже нечем проверить; вторая вычитка английского |
 
 ## Как доработать под себя с помощью ИИ-агента
 
