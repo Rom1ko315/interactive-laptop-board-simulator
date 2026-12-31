@@ -1,0 +1,14 @@
+# Firmware belongs to ASUS and ITE. It never goes into this repository.
+*.bin
+*.BIN
+*.zip
+*.ZIP
+*.cap
+*.CAP
+*.rom
+*.fd
+*.3[0-9][0-9]
+firmware/
+__pycache__/
+*.pyc
+site/

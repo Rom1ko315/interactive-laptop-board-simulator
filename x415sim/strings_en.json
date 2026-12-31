@@ -1,0 +1,2619 @@
+{
+ "server": {
+  "no_file": "Could not open the file: {} ({})",
+  "bad_file": "{}: {}",
+  "loaded": "Firmware {}: {}",
+  "no_firmware": "No firmware yet. Open the page and drop a BIOS file from the ASUS website or a flash dump onto it.",
+  "busy": "Port {} is in use ({}). Close the previous instance or add --port 8811",
+  "open": "Ready. Open in a browser: http://127.0.0.1:{}   Stop: Ctrl+C",
+  "bye": "Stopped.",
+  "started": "Starting {} ({})"
+ },
+ "bus": {
+  "who": {
+   "charger": "charger",
+   "battery": "battery",
+   "thermistors": "thermistor monitor",
+   "temperature": "temperature sensor"
+  },
+  "address": "device at 0x{}",
+  "cell": "register 0x{}",
+  "asked": "Read {} → {}",
+  "ordered": "Write {} = {}",
+  "charge_off": " (charge inhibited)",
+  "charge_on": " (charge enabled)",
+  "zero": "zero",
+  "ampere": " A",
+  "volt": " V",
+  "silent": {
+   "thermistors": "Addressed the thermistor monitor: no ACK",
+   "battery": "Addressed the battery: no ACK",
+   "charger": "Addressed the charger: no ACK",
+   "temperature": "Addressed the temperature sensor: no ACK"
+  },
+  "silent_other": "Access to {}: no ACK",
+  "fault": {
+   "sda_low": "Access to {}: start condition failed, SDA is stuck low",
+   "joined": "Access to {}: start condition failed, SDA is shorted to SCL",
+   "scl_low": "Access to {}: no clock, SCL is stuck low, timed out",
+   "no_clock": "Access to {}: no clock, SCL is shorted to 3.3 V, timed out"
+  },
+  "quoted": "“{}”"
+ },
+ "upload": {
+  "bad_zip": "The archive is damaged or uses a compression method Python cannot read. Unpack it yourself and drop the extracted file here.",
+  "big_zip": "The archive has too many files or files that are too large (limit: 64 MB per file, 128 MB in total). Not unpacked.",
+  "locked_zip": "The archive is password-protected.",
+  "big_file": "The file is larger than 64 MB. It does not look like a BIOS file or a dump.",
+  "cut": "The ITE marker is there, but the EC image is truncated: the file is incomplete.",
+  "no_ec": "No ITE EC firmware found in this file. It may be stored inside the controller itself rather than in the BIOS flash chip, or the EC may be from another vendor. There is nothing to run.",
+  "other_maker": "There is no ITE marker in the file, but it mentions {}. The EC is probably from another vendor. Only ITE controllers with the NDS32 core work here.",
+  "failed": "Could not send the file to the server."
+ },
+ "verdict": {
+  "runs": "the firmware runs",
+  "runs_partly": "runs, but some internal addresses were not found",
+  "runs_no_keys": "runs, but the key matrix table was not found",
+  "spins": "instructions execute, but the firmware is spinning in a loop",
+  "stopped": "stopped at an unknown instruction",
+  "not_nds32": "did not run: a different core or a corrupted file"
+ },
+ "verdict_more": {
+  "runs": "It reached normal operation and started talking on the bus.",
+  "runs_partly": "It works, but not everything can be shown: whatever was not found is shown as a dash.",
+  "runs_no_keys": "You can press keys and the firmware will respond. The page just cannot tell in advance which matrix positions are empty.",
+  "spins": "The core is right, but the firmware is going round in a loop, probably waiting for a part of the chip or board that does not exist here. It is stuck at address {}. There is no bus traffic, so there is nothing to experiment with.",
+  "stopped": "Address: {}. Nothing after this point would be reliable, so it stops.",
+  "not_nds32": "It failed almost immediately, at address {}. The likely causes: this is not an ITE controller with the NDS32 core (older ITE parts use an 8051, other vendors use their own cores), or the file is corrupted. One run cannot tell them apart."
+ },
+ "missing": {
+  "main_loop": "main loop",
+  "wait_for_pin": "pin wait routine",
+  "key_table": "key matrix table",
+  "adc_channels": "ADC channels",
+  "adc_masks": "ADC inputs",
+  "power_state": "power state",
+  "stage_code": "power-sequence stage",
+  "adapter_watts": "board power rating"
+ },
+ "stage": {
+  "80": [
+   "waiting for the DSW and 5 V suspend rails to be good",
+   "I4"
+  ],
+  "81": [
+   "waiting for the 3.3 V and 1.8 V suspend rails to be good",
+   "I1"
+  ],
+  "21": [
+   "waiting for the PCH to bring up the eSPI link",
+   null
+  ],
+  "84": [
+   "waiting for the PCH to allow memory power",
+   null
+  ],
+  "85": [
+   "waiting for the PCH to allow the S0 rails",
+   null
+  ],
+  "86": [
+   "waiting for the combined power good",
+   "I2"
+  ],
+  "87": [
+   "waiting for the CPU main rail to be good",
+   "I3"
+  ],
+  "82": [
+   "waiting for the PCH to release the platform reset",
+   "PLT_RST"
+  ]
+ },
+ "status": {
+  "no_image": [
+   "No firmware",
+   "Drop a BIOS file or a flash dump here"
+  ],
+  "crash": [
+   "EC core halted",
+   "See the cause below"
+  ],
+  "no_power": [
+   "No power",
+   "No adapter and no working battery"
+  ],
+  "released": [
+   "Unpowered",
+   "With no adapter, the firmware released its own power hold. The power button or the adapter will wake it"
+  ],
+  "on": [
+   "On",
+   "Platform reset is released, rails are up"
+  ],
+  "asleep": [
+   "Sleeping",
+   "Rails stay up"
+  ],
+  "off": [
+   "Off",
+   "Suspend rails are down"
+  ],
+  "standby": [
+   "Off",
+   "Suspend rails are up"
+  ],
+  "waiting": [
+   "Starting",
+   ""
+  ],
+  "stuck": [
+   "Stalled",
+   ""
+  ],
+  "unknown": [
+   "Running",
+   "The location of the power state in this firmware was not found"
+  ],
+  "dead": [
+   "Not working",
+   "The firmware thinks the laptop is on, but the S0 rails are missing"
+  ],
+  "reset_held": [
+   "Rails are up, platform held in reset",
+   "Click here to see what is missing"
+  ],
+  "held_hot": [
+   "Over-temperature: EC held in reset",
+   "The board temperature sensor holds the reset until it cools down"
+  ],
+  "held_stuck": [
+   "EC held in reset permanently",
+   "The temperature sensor output is shorted, the power button is dead"
+  ],
+  "held_button": [
+   "Power button held too long",
+   "The board has reset the EC, the RTC and the BIOS settings. Release the button"
+  ],
+  "no_memory": [
+   "Reset released, the host did not start",
+   "Memory or CPU main rail is missing. Click here to see what is missing"
+  ]
+ },
+ "sim_events": {
+  "start": "EC started",
+  "fed": "Power is back, the firmware restarted from the beginning",
+  "button": "The power button restored power to the EC",
+  "resistor": "Resistor changed, the board was restarted",
+  "unfed": "All power lost",
+  "empty": "Battery empty",
+  "standby_lost": "The firmware released its own power hold (B4 = 0), EC unpowered",
+  "woken": "The laptop woke up",
+  "sleep": "Windows went to sleep",
+  "wake": "The laptop woke up",
+  "shutdown": "Windows shut down",
+  "reboot": "Windows is restarting",
+  "ready": "Host reported boot complete (93 00)",
+  "crash": "EC core halted",
+  "repower": "Power was removed and applied again",
+  "source_tripped": "The adapter was overloaded and shut down",
+  "latched": "Protection tripped and latched off: {}",
+  "held_hot": "The temperature sensor reset the EC: rails are down",
+  "held_stuck": "Sensor output shorted: EC held in reset",
+  "held_button": "Power button held too long: the board itself reset the EC, the RTC and the BIOS settings",
+  "let_go": "Reset released, the firmware starts from the beginning",
+  "source_ok": "The charger accepted the adapter and turned the input FETs on",
+  "source_absent": "Adapter unplugged",
+  "source_low": "The charger does not accept the adapter",
+  "source_high": "Adapter overvoltage: input FETs off",
+  "source_delay": "The charger sees the adapter; ACOK deglitch time is running",
+  "source_retry": "The input FETs do not turn on, the charger is retrying",
+  "source_latched": "Input latched off: unplug the adapter and plug it back in",
+  "sag": "Adapter voltage sagged below 17.5 V: the board itself requests CPU throttling",
+  "collapsed": "The battery could not carry the load: the voltage collapsed and everything shut down",
+  "unsteady": "The power solver did not converge: some of the numbers are unreliable right now"
+ },
+ "chipset_events": {
+  "eSPI ready": "PCH: eSPI link up",
+  "SUS_WARN#=1": "PCH: SUS_WARN# de-asserted (high), the suspend rails stay up",
+  "saw the button": "PCH: power button seen",
+  "saw the button and did not answer": "PCH: not responding",
+  "forced off": "PCH: button held for 4 s, shutting down",
+  "autostart": "PCH: powering on because the adapter is connected",
+  "PWROK fell": "PCH_PWROK went low: the PCH immediately asserted platform reset"
+ },
+ "ui": {
+  "title": "Interactive Laptop Board Simulator",
+  "subtitle": "ASUS X415EA",
+  "tabs": {
+   "bench": "Bench",
+   "hood": "Under the hood",
+   "check": "Validation",
+   "board": "Circuit and rails"
+  },
+  "tag": {
+   "fw": "firmware",
+   "rec": "recorded",
+   "meas": "measured",
+   "own": "model",
+   "exp": "expected"
+  },
+  "tag_more": {
+   "fw": "Decided by the real EC code, executed instruction by instruction.",
+   "rec": "Our model replays numbers captured from the board.",
+   "meas": "Measured on the real board, 31 December 2026.",
+   "own": "Our own simplification or assumption. The real board may behave differently.",
+   "exp": "A number from the boardview, a datasheet or a calculation. We have not measured it on this board."
+  },
+  "pause": "Pause",
+  "resume": "Run",
+  "restart": "Start over",
+  "max": "max",
+  "rate": "running ×{}",
+  "model_time": "simulated time",
+  "no_server": "The server is not responding. Is it still running?",
+  "foreign": "This firmware is for {}, but the board around it is X415EA, so the pins, sensors and power rating may not match. You can trust what the code decides, but not that your laptop will behave the same way.",
+  "foreign_unknown": "another model",
+  "screen": {
+   "off": "",
+   "on": "The laptop is on",
+   "on_bios": "BIOS is silent: the host has not reported boot complete",
+   "asleep": "",
+   "no_light": "No backlight",
+   "hint": "Press keys with the mouse or on your own keyboard",
+   "typed": "typed",
+   "dead": "Reset released, no image"
+  },
+  "power": {
+   "title": "Power",
+   "adapter": "AC adapter connected",
+   "button": "Power button. It stays pressed as long as you hold it",
+   "lid": "Lid closed",
+   "shutdown": "Shut down Windows",
+   "reboot": "Restart",
+   "sleep": "Sleep",
+   "wake": "Wake",
+   "watts": "Board power rating",
+   "watts_hint": "This is a resistor divider on the board. The firmware reads it once, so the board will restart.",
+   "watts_unit": "W",
+   "autostart": "Power on when the adapter is connected (the real board does this)",
+   "press": "⏻ Press the power button",
+   "os": "What happens next is up to Windows, which is simplified here"
+  },
+  "battery": {
+   "title": "Battery",
+   "ok": "present",
+   "none": "removed",
+   "silent": "not responding",
+   "charge": "Charge",
+   "speed": "Speed up charge and discharge",
+   "volts": "Voltage",
+   "manual": "set manually",
+   "ask": "What the battery requests from the charger",
+   "ask_current": "current, mA",
+   "ask_voltage": "voltage, mV",
+   "temp": "Temperature",
+   "maker": "Manufacturer name",
+   "maker_hint": "The seventh character changes charger words 0x39 and 0x3D. Try A, B, d, K.",
+   "name": "Device name",
+   "status": "Battery status (register 0x16)",
+   "more": "More: name and status",
+   "off": "frozen",
+   "watt": "W",
+   "read_only": "The firmware reads voltage and temperature once a second, but in 25 seconds of tests neither changed what it writes to the charger."
+  },
+  "sensors": {
+   "title": "Sensors",
+   "board": "Board temperature sensor (0x90)",
+   "board_temp": "Reading",
+   "therm": "Thermistor monitor (0x7E)",
+   "therm_hint": "Not populated on this board. Add it and heat it up: charging will not start.",
+   "therm_code": "First thermistor code",
+   "therm_hot": "hot: no charging at 0x50 and below",
+   "therm_ok": "normal",
+   "out": "Sensor over-temperature output",
+   "outs": {
+    "ok": "OK",
+    "stuck": "shorted to ground",
+    "open": "disconnected"
+   },
+   "limit": "The threshold is now {} °C. Above it the sensor resets the EC by itself, without asking the firmware."
+  },
+  "faults": {
+   "title": "Faults",
+   "charger": "Charger",
+   "chipset": "PCH",
+   "computer": "Host after power-on",
+   "windows": "boots to Windows",
+   "bios": "stuck in BIOS",
+   "none": "not responding",
+   "missing": "Signal missing",
+   "silent": "Not responding",
+   "cpu": "CPU: does not report its temperature"
+  },
+  "scenarios": {
+   "title": "Scenarios",
+   "stop": "Back to manual",
+   "names": {
+    "dec31": "Adapter unplugged and plugged back in",
+    "p41": "Charge reaches 41%",
+    "silent": "Battery present but not responding",
+    "noboot": "Will not start: power good missing",
+    "keys": "Wrong characters with another model’s firmware",
+    "hold": "PCH not responding, power button held for 14 s",
+    "hot": "Thermistor hot: no charging",
+    "nocpu": "CPU does not report its temperature"
+   },
+   "captions": {
+    "button": "Power button pressed",
+    "charging": "On, charging",
+    "unplug": "Adapter unplugged. The firmware inhibited charge: 3D=333F and 12=0109",
+    "on_battery": "Running on battery, discharging",
+    "plug": "Adapter connected. At first the firmware sets a charge current of 0.32 A",
+    "back": "2–3 seconds later it sets 3.58 A. On the real board this took 3.0–3.7 s",
+    "climb": "Charging is sped up, approaching 41%",
+    "after41": "At 41% the firmware itself changed words 0x37 and 0x3C",
+    "silent_start": "The battery is present but not responding. The firmware tries to wake it with a charge current of 0.26 A",
+    "silent_wait": "It polls the battery every 5 ms, as in the real capture",
+    "silent_answer": "The battery responded: the firmware reads its name and starts charging",
+    "no_i2": "Power button pressed, but the “Combined power good” signal is missing",
+    "no_i2_stuck": "The firmware enabled the rails and is waiting for “Combined power good”. The bus is silent",
+    "no_i2_fixed": "The signal is back, startup continues from the same point",
+    "keys": "Firmware from the 15-inch model with a 14-inch keyboard: keys produce the wrong characters, just as they did on this board",
+    "dead_chipset": "The PCH no longer responds",
+    "hold": "The button is being held. Normally the PCH powers off after 4 seconds, but it is not responding",
+    "held": "About 12 seconds into the hold the firmware itself turned the rails off",
+    "hot": "The thermistor reads “hot”: the battery requests current, but the firmware does not allow it",
+    "cooled": "The thermistor cooled down, charging started",
+    "replay": "Replaying a saved run",
+    "nocpu": "The firmware asks for the temperature and gets no reply. The end is 4 minutes away: press “max”",
+    "nocpu_fan": "After about 30 seconds it requests full fan speed",
+    "nocpu_off": "After 256 seconds without a temperature the firmware itself turned the rails off. Not verified on the board",
+    "keys@X415EA": "The native firmware is running, so the characters are correct. To see the mix-up, load X515EAU: the “Firmware” button at the top",
+    "held@X515EA.309": "This build did not turn the rails off in 30 seconds of holding",
+    "held@X415EA.308": "This build did not turn the rails off in 15 seconds of holding",
+    "held@X415EA.309": "This build did not turn the rails off in 15 seconds of holding",
+    "rewound": "Rewound. Everything will repeat by itself as long as you do not touch anything",
+    "byte_on": "The laptop powers on by itself: the adapter is connected",
+    "byte_before": "G pressed: everything is normal so far",
+    "byte_changed": "One byte of the key table is changed while the code is running",
+    "byte_after": "The same key pressed again"
+   },
+   "see": {
+    "dec31": "As on the real board on 31 December: charging stopped and started again",
+    "p41": "At 41% the firmware itself changes the charger settings",
+    "silent": "The firmware polls it every 5 ms and tries to wake it with a small current",
+    "noboot": "The rails came up, but startup stalled. Bring the signal back and it will continue",
+    "keys": "On this board G H T W O typed r l 5 8 3",
+    "keys@X415EA": "Needs X515EAU firmware. The native one, running now, types correctly",
+    "hold": "Who turns the rails off if the PCH does not respond?",
+    "hot": "The battery requests current, the firmware refuses until the thermistor cools down",
+    "nocpu": "Full fan speed after 30 seconds, power off after 256"
+   },
+   "touched": "You changed something, so the scenario was stopped. You are in manual control now"
+  },
+  "bus": {
+   "title": "Bus traffic",
+   "filters": {
+    "charger": "Charger",
+    "battery": "Battery",
+    "sensors": "Sensors",
+    "all": "All"
+   },
+   "empty": "Quiet so far",
+   "times": "repeats: {}",
+   "hint": "Click a message to see the firmware instruction that sent it. Addresses are 8-bit: 0x12 here is 0x09 in 7-bit notation."
+  },
+  "charger": {
+   "title": "Charger now",
+   "allowed": "Charge",
+   "yes": "enabled",
+   "no": "inhibited",
+   "limit": "Input current limit",
+   "current": "Charge current",
+   "voltage": "Charge voltage",
+   "deadline": "Discharge current limit",
+   "empty": "Nothing written yet",
+   "silent": "Not responding",
+   "short": "enabled, but not enough adapter power",
+   "no_flow": "enabled, no current yet",
+   "states": {
+    "silent": "Not responding",
+    "no_power": "Unpowered: no adapter and no battery",
+    "not_asked": "EC unpowered: nobody queries the charger"
+   },
+   "word_hint": "A word is a two-byte number that the firmware writes to a charger register. Click a row to see its bit fields.",
+   "no_order": "enabled, but no charge current is set",
+   "bits": {
+    "head": "Word {} in register {}",
+    "bits": "Bits",
+    "value": "Value",
+    "means": "Meaning",
+    "usual": "Dimmed: same as the default at POR.",
+    "source": "From the public datasheet."
+   }
+  },
+  "charts": {
+   "charge": "Charge, %",
+   "volts": "Battery voltage, V",
+   "current": "Battery current, A",
+   "measured": "current from the battery model",
+   "limit": "set by the firmware (0x14)",
+   "table": "Show table",
+   "chart": "Show chart",
+   "time": "Time"
+  },
+  "keyboard": {
+   "title": "Keyboard",
+   "body": "Chassis",
+   "k14": "14″, X415",
+   "k15": "15″, X515",
+   "hint": "The firmware is {}, but the 14″ chassis has a different keyboard, so keys produce the wrong characters.",
+   "hint_ok": "The keyboard and the firmware match.",
+   "catch": "Use my keyboard (Tab still moves around the page)",
+   "pressed": "Pressed",
+   "place": "Position (KSO, KSI)",
+   "code": "Scan codes sent",
+   "name": "Host reads it as",
+   "silent": "nothing",
+   "clear": "Clear",
+   "none": "No key pressed yet",
+   "off": "The laptop is off: nobody reads the keys",
+   "byte": "Byte at this position",
+   "dead": "Dead: line {} is cut or shorted",
+   "joined": "Mixed up with other keys: line {} is shorted",
+   "spoiled": "Keys affected: {}"
+  },
+  "pad": {
+   "title": "Touchpad",
+   "hint": "move the mouse here",
+   "bytes": "The report has the same format as the one captured from the board. It bypasses the EC and goes straight to the host.",
+   "rest": "finger lifted",
+   "x": "x",
+   "y": "y"
+  },
+  "fan": {
+   "title": "Fan",
+   "rpm": "rpm",
+   "finger": "Slow it down with a finger",
+   "temp": "CPU",
+   "hint": "Speed as captured from the board: 2420 rpm after a 12 s spin-up, up to 2820 rpm after being slowed with a finger. The 48 °C turn-on threshold is assumed.",
+   "real": "The firmware reads the CPU temperature, measures the speed and sets the PWM duty itself: now {} of 255. The fan is a model. Slow it down with a finger and the firmware will raise the duty.",
+   "blind": "This firmware does not ask for the temperature over the line we model and requests PWM duty {} of 255. The real board behaved differently, so the captured speed is shown: 2420 rpm.",
+   "idle": "Turn the laptop on: the firmware will read the CPU temperature and control the fan."
+  },
+  "leds": {
+   "power": "power",
+   "charging": "charging",
+   "full": "full / alert"
+  },
+  "circuit": {
+   "title": "The circuit around the EC",
+   "intro": "Drawn from scratch: only the lines the firmware reads or drives. What sits at the other end is our model. Click a line to cut it, short it or remove its signal. Click a device to make it stop responding, respond late or misreport.",
+   "r_top": "R top, kΩ",
+   "r_bottom": "R bottom, kΩ",
+   "volts": "Divider voltage",
+   "code": "ADC code",
+   "watts": "Firmware decided",
+   "word": "and wrote to the charger",
+   "ec": "Embedded controller",
+   "ec_sub": "real firmware",
+   "charger": "Charger",
+   "battery": "Battery",
+   "sensor": "Sensor 0x90",
+   "therm": "Thermistors 0x7E",
+   "chipset": "PCH",
+   "computer": "Host",
+   "adapter": "AC adapter",
+   "button": "Power button",
+   "lid": "Lid",
+   "answers": "responding",
+   "silent": "not responding",
+   "absent": "absent",
+   "inserted": "connected",
+   "removed": {
+    "title": "Knock out one signal at a time",
+    "hint": "Startup is repeated once per row, each time without one signal.",
+    "run": "Run",
+    "running": "Done: {} of {}",
+    "who": "Missing signal",
+    "stop": "Outcome",
+    "words": "Words to the charger",
+    "orders": "Rails the firmware enabled",
+    "light": "Backlight",
+    "none": "nothing missing",
+    "note": "Calculated from the firmware and a simple board model. Not verified on hardware.",
+    "charging": "charging",
+    "no_charging": "not charging",
+    "never": "none",
+    "blind": "Does not affect startup: USB and Type-C stay unpowered."
+   },
+   "closed": "closed",
+   "opened": "open",
+   "shorted": "shorted to ground",
+   "bus_ok": "bus OK",
+   "rails": "Rails and power good signals",
+   "delay": "ms",
+   "cut": "open",
+   "ok": "OK",
+   "live": "line high: 1",
+   "dead": "0",
+   "presets": "Presets",
+   "chain": [
+    "Resistors",
+    "Volts",
+    "ADC code",
+    "Firmware decision"
+   ],
+   "restart_note": "The firmware reads this divider once, when it starts. After you change a resistor the voltage is new but the decision is old until you remove power.",
+   "not_read": "the ADC input was not found in this firmware",
+   "watts_unproved": "The rating is not shown: the firmware has not written the current limit yet, so there is nothing to check it against",
+   "watts_differs": "The rating is not shown: the number at the address found does not agree with word 3F, so the address cannot be trusted",
+   "tools": {
+    "menu": "Line menu",
+    "cut": "✂ Cut",
+    "gnd": "⏚ Ground",
+    "mend": "Repair"
+   },
+   "tool_hint": "“Cut” cuts the line where you click: near the EC or near the board.",
+   "group": {
+    "standby": "Suspend rails",
+    "wake": "PCH starts",
+    "main": "S0 rails",
+    "reset": "PCH releases reset",
+    "light": "LEDs and screen"
+   },
+   "menu": {
+    "asis": "As is",
+    "cut_pin": "Lift the pin",
+    "cut_far": "Cut at the board end",
+    "gnd": "Short to ground",
+    "vcc": "Short to 3.3 V",
+    "next": "Short to the adjacent line: {}",
+    "signal": "Remove or corrupt the signal",
+    "absent": "No signal",
+    "zero": "Stuck at 0",
+    "one": "Stuck at 1",
+    "late": "Delay, ms",
+    "lost": "Lost after, s",
+    "dip": "Low pulse, ms",
+    "hang": "The pin is floating. What level does the EC see?",
+    "hang0": "0",
+    "hang1": "1",
+    "bounce": "bounce",
+    "copper": "Trace",
+    "cut_branch": "Cut"
+   },
+   "device": {
+    "answers": "Responds",
+    "delay": "Response delay, ms",
+    "lie": "Report this instead of the real value",
+    "reg": "Register",
+    "value": "Value (hex)",
+    "apply": "Report this",
+    "asis": "As is"
+   },
+   "damage": {
+    "title": "Active faults",
+    "none": "The circuit is intact.",
+    "mend": "Repair all",
+    "undo": "undo",
+    "cut_pin": "pin lifted",
+    "cut_far": "cut at the board end",
+    "gnd": "shorted to ground",
+    "vcc": "shorted to 3.3 V",
+    "next": "shorted to the adjacent line",
+    "absent": "signal absent",
+    "zero": "stuck at 0",
+    "one": "stuck at 1",
+    "late": "delayed by {} ms",
+    "lost": "lost {} s after start",
+    "dip": "low pulse, {} ms",
+    "part": "lead lifted",
+    "delay": "responds {} ms later",
+    "lie": "misreports: {}",
+    "chain": "What came of it",
+    "at_pin": "at the pin: {}",
+    "at_board": "reaching the board: {}",
+    "hangs": "the pin is floating, its level is undefined until you choose one",
+    "fight": "driver contention: on a real board this can damage the pin",
+    "bus": {
+     "ok": "bus OK",
+     "nobody": "no device responds",
+     "sda_low": "SDA is low: a start condition is impossible, the firmware sees this and stays silent",
+     "scl_low": "SCL is low: no clock, the firmware sees this and stays silent",
+     "joined": "SDA shorted to SCL: the start condition fails",
+     "no_clock": "no clock"
+    },
+    "code": "ADC code {}, takes effect after a reset",
+    "board_model": "board model",
+    "master": "What a repair technician would see",
+    "words": "Bus transactions since then: charger {}, battery {}, sensors {}",
+    "no_words": "No bus traffic since then",
+    "measure": "Multimeter, black probe to ground: expected at the pin: {}, at the other end: {}.",
+    "high": "high level",
+    "low": "near 0 V",
+    "unsure": "any level",
+    "unproved": "From the model, not verified on the real board.",
+    "unanswered": "{} more without a response",
+    "branch": "trace cut",
+    "floats": "the line is floating: it has no pull resistor"
+   },
+   "repower": "Power-cycle the board",
+   "stale": "The firmware is still using the old ADC code {}. Power-cycle the board to make it read the new one.",
+   "scale": "The divider is fed from 3.3 V, but the ADC full scale is 3.0 V: that is how related chips work, and the firmware thresholds then come out as round numbers. Not measured on the board.",
+   "matrix": "Keyboard: columns and rows",
+   "matrix_hint": "Click a column or row number to cut or short it. A square lights up when the firmware sees the key press.",
+   "removed_": "unplugged",
+   "presets_note": "100 and 56 kΩ come from this board’s data; we chose the others to fit the firmware thresholds.",
+   "around": "Rest of the laptop",
+   "around_more": "over eSPI",
+   "asleep": "unpowered",
+   "no_power": "unpowered"
+  },
+  "hood": {
+   "controls": "Controls",
+   "run": "Run",
+   "pause": "Pause",
+   "step": "Step",
+   "access": "Run to pin or bus access",
+   "stop_at": "Break at address",
+   "set": "Set",
+   "clear": "Clear",
+   "goto": "Go to address",
+   "go": "Show",
+   "current": "Go to PC",
+   "executed": "Instructions executed",
+   "pc": "Program counter",
+   "state": "Power state",
+   "stage": "Sequence stage",
+   "blocks": "Code blocks decoded",
+   "interrupts": "Interrupts",
+   "sleeping": "EC core",
+   "asleep": "idle, waiting for an event",
+   "awake": "running",
+   "stray": "Out-of-range accesses",
+   "registers": "Core registers",
+   "listing": "Disassembly",
+   "who": "What did this",
+   "none": "Pause the simulation or click an event on the right.",
+   "events": "Pins and bus",
+   "events_hint": "The last column shows where the write to the pin or bus was called from",
+   "own": "The firmware code comes from the file you loaded. Neither the program nor the repository contains it.",
+   "journal": "Record instruction addresses",
+   "breakpoint": "Stopped at address {}",
+   "step_done": "Paused after a step",
+   "sent": "Written to the chip by the instruction at {}",
+   "called": "Called from (read from the stack, some calls may be missing)",
+   "no_site": "No address recorded: address recording was off",
+   "filters": {
+    "all": "All",
+    "pins": "Pins"
+   },
+   "back": "Rewind 5 s",
+   "rewinding": "Replaying from the start…",
+   "rewound": "Rewound and paused",
+   "unmodelled": "Unmodeled registers",
+   "unmodelled_hint": "The firmware reads them, but here they work as plain memory: they return the last value written or zero. Total reads: {}, distinct addresses: {}.",
+   "why": {
+    "title": "What decided this?",
+    "hint": "Two replays that differ in one number. The first place where the code paths diverge is the decision.",
+    "ask": "Find",
+    "busy": "Searching: replaying startup with different numbers…",
+    "none": "There is no analysis for this word.",
+    "questions": {
+     "charge": "At what charge level do settings 0x37 and 0x3C change?",
+     "rating": "At what rating code does the input current limit change?",
+     "heat": "At what thermistor code is charge enabled?",
+     "adapter": "How does the firmware learn about the adapter?"
+    },
+    "option": {
+     "charge": "charge, %",
+     "code": "ADC code",
+     "thermistor_code": "thermistor code",
+     "adapter": "adapter connected"
+    },
+    "edge": "Threshold: one result at {}, another at {}",
+    "compare": "Compared with {}",
+    "parted": "The paths diverged at this instruction",
+    "no_compare": "There is no number next to the branch: the threshold is probably in a table or computed earlier.",
+    "runs": "Replays: {}, code blocks traced: {}",
+    "same": "The words are the same over the whole range: this number does not affect them.",
+    "change": "Change in memory to",
+    "apply": "Change and search again",
+    "words": "Words at {}"
+   },
+   "hex": {
+    "title": "EC memory",
+    "rom": "Flash",
+    "ram": "RAM",
+    "find": "Bytes 0F 4A or \"text\"",
+    "search": "Find",
+    "notfound": "Not found",
+    "go": "Address",
+    "hint": "Click a byte and type. It takes effect at once.",
+    "warn": "A patch exists only in the simulator’s memory. Your file and your chip are not changed. There is deliberately no “save firmware” button: the EC region has a signature and probably a checksum, and this has not been verified on the board.",
+    "edits": "Patches",
+    "none": "No patches.",
+    "undo": "undo",
+    "undo_all": "Undo all patches",
+    "instruction": "instruction {}: was {}, now {}",
+    "data": "data, or code that has not run yet",
+    "tables": "Changes to tables that are read at startup take effect after a reset.",
+    "reset": "Reset the EC",
+    "examples": "Examples",
+    "ex_41": "Threshold 41 → 45%",
+    "ex_key": "Key G → Q",
+    "ex_text": "A letter in the version text",
+    "ex_no": "The location was not found in this firmware",
+    "version_done": "Version text changed at address {}",
+    "key_done": "The {} key position now types {}. Press it on the bench."
+   },
+   "raw": {
+    "rests": "This computer could not keep up with the selected speed, so the streams were turned off automatically. Click a stream and it will stay on.",
+    "title": "Raw trace",
+    "hint": "Raw events, newest first. Four streams are on from the start. Interrupts arrive every 5 ms, so on screen they are folded into lines with a count; the export contains every one of them. Click “Unmodeled registers” to turn them on: that is 5,000 lines per second, with a buffer of their own, and the list shows only the last 100.",
+    "streams": {
+     "bus": "SMBus",
+     "host": "Host ports",
+     "pins": "Pins",
+     "interrupts": "Interrupts",
+     "registers": "Unmodeled registers"
+    },
+    "filter": "Show lines containing",
+    "pause": "Pause the list",
+    "resume": "Resume the list",
+    "clear": "Clear",
+    "text": "Export .txt",
+    "csv": "Export .csv",
+    "shown": "Lines on screen: {}, kept: {}, dropped: {}",
+    "ports": "Ports 0x62 and 0x66 come alive 8 seconds after power-on: the host uses them to query event numbers. Here it reads the EC data page for Windows straight from memory, so the log has no traffic for that page.",
+    "time": "simulated time",
+    "empty": "Nothing yet",
+    "fold": "Fold interrupts",
+    "folded": "{} in {} s"
+   },
+   "changed": "The firmware is patched in the simulator’s memory, bytes changed: {}. The file was not changed.",
+   "stale": "This answer is out of date: the firmware or the memory patches have changed since then.",
+   "events_model": "The firmware does the writing; the battery, sensor and PCH that answer it are from the model."
+  },
+  "check": {
+   "title": "Validation against real captures",
+   "intro": "We repeat what was done to the real board on 31 December 2026. On the left is what the analyzer captured, on the right is how the firmware responds now. 3F=0800 means that 0x0800 was written to register 0x3F; an arrow means that the firmware was reading. 0x16: 18 means that the firmware asked the battery, address 0x16, for register 0x18. This takes 15–40 seconds, and the bench may slow down meanwhile.",
+   "run": "Check",
+   "running": "Running, {} of 11 done",
+   "done": "Done in {} s",
+   "what": "Action",
+   "board": "On the board",
+   "sim": "In the simulator",
+   "result": "Result",
+   "match": "{} of {}",
+   "ok": "match",
+   "bad": "mismatch",
+   "gap": "gap, s: board / simulator",
+   "other": "You are running {}. The discrepancies below may be a real difference between firmware builds, not an error.",
+   "names": {
+    "start": "Adapter connected, battery not responding: the board powered on by itself. Then the battery responded",
+    "unplug": "Laptop on, adapter unplugged",
+    "plug": "Adapter plugged back in",
+    "button": "Power button: temperature sensor, then charger",
+    "p41": "Battery reached 41%",
+    "unplug41": "Adapter unplugged with charge above 41%",
+    "plug41": "Adapter plugged back in, charge above 41%",
+    "asleep": "Only the battery connected",
+    "awake": "Then the adapter was connected: the firmware restarted from the beginning",
+    "keys": "Keys G H T W O on the 14″ chassis with another model’s firmware",
+    "step": "Separately: the 2.30 A step. Adapter plugged back in at 44%, the battery still requests 0.32 A"
+   },
+   "notes": {
+    "sensor_silent": "The sensor did not respond before the button press, as on the board",
+    "sensor_spoke": "The sensor responded before the button press, on the board it did not",
+    "released": "After this the firmware released its power hold",
+    "not_released": "The power hold was not released"
+   },
+   "misses_title": "Where we were wrong before",
+   "misses": [
+    "When the adapter was unplugged, we predicted 12=8108 and 8109, but the board gave 0108 and 0109. We had used the table for a laptop that is off. With the laptop on, the emulator gives the same words as the board.",
+    "We did not predict the word 39=2200: the battery’s manufacturer name contains a lowercase d, and that letter was not in our table. A run after the capture session gave 2200.",
+    "We thought that the current and voltage went to the charger unchanged. The firmware drops the low bits: 0x0E3D became 0x0E00, 0x2198 became 0x2190.",
+    "We wrote down the wrong order for the button press: sensor 0x90 comes before the charger word. The emulator had it right, the mistake was in our note.",
+    "Down arrow: we predicted Num 5, the video of the board shows Num 6. This key has two positions in the matrix, and the layout used the alternate one. Fixed."
+   ],
+   "limits": "In the ten tests, X415EA.307, X515EA.307 and X515EAU.204 send the same words to the charger, so a match supports the emulator but does not tell which firmware is in the board. The builds differ elsewhere: in the keys and in the 2.30 A step, which only X515EAU.204 has. The gaps set by the battery model were fitted to a capture, so a match there is not a prediction. Keys: in the video of the board both the key and the response are visible for 23 keys, and all 23 are as predicted beforehand; the one miss, the down arrow, is not among them. The rest of the 95 were not checked in the video. There are no analyzer captures with the native firmware.",
+   "when": "Predicted before the capture?",
+   "when_text": {
+    "before": "yes, before the capture",
+    "part": "the first 15 words before the capture, the rest replayed later with the responses of the real battery",
+    "second": "wrong the first time, predicted correctly before the second capture",
+    "order": "the words were right, but our note had the sensor and the charger in the wrong order",
+    "after": "no, replayed after the capture",
+    "code": "we found the step in the firmware code. The capture already existed, but we had not looked at it yet; the 2.30 A current was known"
+   },
+   "gaps": "Why the gaps do not match. 2–3 s instead of 3.0–3.7: our battery model decides when the battery requests full current. The gap after the adapter comes back: here it is counted from the moment charge is enabled; the starting point used on the board was not recorded. The 0.97 and 1.00 s gaps come from the firmware’s own timer, and they agree. The 0.63 s gap was shorter at first and agreed only after the PCH timing was fitted to the captures from the board, so it is no longer a prediction.",
+   "ok_after": "match, but replayed after the capture",
+   "original": "This checks the file without the memory patches.",
+   "stale": "This validation was done with different firmware ({}). Run it again.",
+   "recorded": "The captures were taken while the board contained firmware from another model, {}. The native firmware for this board is X415EA.307.",
+   "expected": "as expected: different firmware",
+   "step": {
+    "match": "The 2.30 A step is there, as on the board",
+    "expected": "No 2.30 A step: this is correct for this firmware",
+    "miss": "The 2.30 A step does not match"
+   },
+   "total": "Word order: {} of {} match, expected differences: {}, errors: {}",
+   "native": "You are running the native firmware {}. The charger words should match, but the keys should not: with the native firmware the characters are correct. It also has no 2.30 A step.",
+   "pauses": "Gaps, counted separately from the words: {} of {} are within 5%",
+   "full": {
+    "title": "Three full captures, line by line",
+    "intro": "Almost 12 minutes of bus traffic, 14,098 lines. We check what the firmware asked for, what it wrote and when, with a tolerance of 0.045 s; the responses of the battery and the charger are not checked. Most of the lines are routine battery polling once a second, which is almost always the same. The responses to events matter more: the adapter, 41%, a restart. The calculation takes 3–6 minutes, and the bench will slow down meanwhile.",
+    "run": "Check the full captures",
+    "running": "Running: {}. Total done: {}%",
+    "what": "Capture",
+    "ways": {
+     "tape": "The battery and the charger replay the capture",
+     "model": "Our model responds"
+    },
+    "names": {
+     "full1": "Battery, then adapter",
+     "full2": "Charging through 41%",
+     "full3": "Adapter plugged back in at 44%"
+    },
+    "about": {
+     "full1": "182 s. The battery was connected, then the adapter at 35 s: the board powered on by itself and charging started.",
+     "full2": "360 s. 41% at 111 s, then sleep and wake, which cannot be seen on the bus; the adapter was unplugged at 309 s.",
+     "full3": "158 s. Running on battery; the adapter was plugged back in at 72 s, the laptop was restarted at 131 s."
+    },
+    "match": "matched: {} of {}",
+    "poll": "routine polling: {} of {}",
+    "reactions": "responses to events: {} of {}",
+    "differs": "mismatches:",
+    "seconds": "s",
+    "all": "Total",
+    "side": {
+     "sim": "only in the simulator",
+     "board": "only on the board"
+    },
+    "rows": {
+     "W12": "written to the charger: {}",
+     "R12": "read request to the charger: {}",
+     "W16": "written to the battery: {}",
+     "R16": "read request to the battery: {}",
+     "W90": "written to the sensor: {}",
+     "R90": "read request to the sensor: {}"
+    },
+    "why": {
+     "unknown": "Cause not established",
+     "battery": "The battery model got to this point at a different time",
+     "step": "No 2.30 A step in this firmware, as expected",
+     "new": "This discrepancy has not been seen before"
+    },
+    "other": "The captures were taken with X515EAU.204 firmware, and you are running a different one. The extra lines marked “only on the board” about the 2.30 A step are a real difference between the builds.",
+    "fitted_title": "What was fitted to the captures rather than predicted",
+    "fitted": [
+     "Four moments: adapter connected, unplugged, plugged back in, laptop restarted. There was no probe on any of these, so the time is set from the first response. These four lines are not counted.",
+     "Clock rate: one second of polling on the board is 0.45% shorter than ours, the same in all three captures. We did not look into whose clock is off.",
+     "PCH timing, 0.135 and 0.3 s: fitted to captures from this board. The separate capture used to check it is not among these three.",
+     "The reset during a restart, 0.154 s: taken from the third capture, so it has to match there.",
+     "Where our model responds, the initial charge and temperature of the battery are taken from the capture."
+    ],
+    "worse": "worse than when the captures were added to the project"
+   },
+   "limits_title": "What this does not prove"
+  },
+  "shelf": {
+   "title": "Loaded firmware",
+   "drop": "Drop a file here or choose one",
+   "choose": "Choose a file",
+   "kinds": "You can use a .zip archive or a BIOS file from the ASUS website, or a .BIN flash dump, including one with a programmer trailer. The file stays on this computer and is not sent anywhere. The original is not changed.",
+   "reading": "Parsing the file…",
+   "use": "Run",
+   "used": "Running",
+   "version": "Version",
+   "label": "Marker",
+   "size": "Size",
+   "where": "Location",
+   "offset": "{}, from offset {}",
+   "tail": ", with a 272-byte programmer trailer at the end",
+   "addresses": "Internal addresses",
+   "known": "known from the fingerprint",
+   "found": "all found in the code",
+   "notfound": "not found: {}",
+   "compare": "Compare two images",
+   "compare_hint": "The same test on both: start, power button, adapter unplugged and plugged back in, 45% charge, then every key.",
+   "go": "Compare",
+   "busy": "Comparing, this takes 10–30 seconds…",
+   "words": "Words to the charger",
+   "keys": "Keys",
+   "same": "identical",
+   "differ": "{} of {} differ",
+   "step": {
+    "start": "Start",
+    "button": "Power button",
+    "unplug": "Adapter unplugged",
+    "plug": "Adapter plugged back in",
+    "to45": "Charge at 45%"
+   },
+   "key": "Key",
+   "links": "X409JA firmware for comparison",
+   "links_hint": "X409JA is a different board with a 10th Gen Intel CPU: do not flash its firmware to an X415EA. The links go to the ASUS website. You download the files yourself, the program does not access the network.",
+   "crashed": "One of the firmware images stopped: {}",
+   "one": "Two firmware images are needed: load one more.",
+   "unknown": "not found",
+   "journal": "Loading log",
+   "map": "Where the EC firmware is in the file",
+   "steps": {
+    "file": "File {}, {} bytes, SHA-256 {}",
+    "zip": "This is an archive. Extracted {}, {} bytes, SHA-256 {}",
+    "tail": "There are 272 extra bytes at the end, a programmer trailer. They do no harm",
+    "label": "Marker “{}” at offset {}",
+    "start": "The image starts 0x90 (144 bytes) before the marker: offset {}, length {} bytes",
+    "load": "Loaded into EC memory unchanged: addresses 0x00000–{}",
+    "reset": "Execution starts at address 0x00000, first instruction {}",
+    "signature": "ITE signature at address {}: {}. Bytes {} look like a checksum, not verified",
+    "no_signature": "No ITE signature recognized near the marker",
+    "version": "Version text: {}",
+    "known": "Known fingerprint: the EC image is intact, the table addresses are known in advance",
+    "search": "Unknown fingerprint: cannot tell whether the image is intact. The addresses were found by searching the code itself",
+    "table": "{}: address {}",
+    "missing": "Not found: {}",
+    "main": "Instructions before the main loop: {}, simulated time {} s",
+    "no_main": "The main loop was not reached or its address is unknown",
+    "end": "Result: {}"
+   },
+   "get": {
+    "title": "Where to get the native firmware for X415EA",
+    "steps": [
+     "Open the X415EA support page on the ASUS website. No login needed.",
+     "Under BIOS & FIRMWARE, download a BIOS file. BIOS 300 or 305 contains X415EA.307, the main firmware of this project; the other versions should work too.",
+     "Drop the downloaded archive here, there is no need to unpack it."
+    ],
+    "link": "X415EA support on the ASUS website",
+    "own": "Or use a dump of the BIOS flash chip from your own board. It may contain firmware from another model, though: the board we took the captures from had X515EAU. The passport shows which one you have."
+   },
+   "altered": "The version text is known, but the contents are different: the image was modified, is corrupted or is another variant of the same version. Do not trust conclusions drawn from it.",
+   "unchecked": "Cannot tell whether the file is intact: unknown fingerprint."
+  },
+  "truth": {
+   "title": "What is real and what is modeled",
+   "intro": "The full list. If something tagged “model” is wrong, the simulator can be wrong even though the firmware code was executed correctly.",
+   "groups": {
+    "fw": "Decided by the firmware",
+    "meas": "Measured or captured on the board",
+    "rec": "The model replays a capture",
+    "own": "Assumed by us: the board may differ here"
+   }
+  },
+  "share": {
+   "file": "Save run",
+   "link": "Copy link",
+   "load": "Open run",
+   "copied": "Link copied. It contains your settings and actions, but not the firmware.",
+   "found": "Saved run found, recorded actions: {}.",
+   "play": "Replay",
+   "other": "The run was made with different firmware ({}). The words may differ.",
+   "bad": "This is not a saved run.",
+   "long": "The run is too long for a link. Save it as a file.",
+   "incomplete": "The run is too long: only its beginning was recorded.",
+   "open": "Open run",
+   "older": "The run was recorded by an earlier version of the simulator, which calculated rails, currents and PCH timing differently. It will open, but it may play out differently.",
+   "menu": "Run and names"
+  },
+  "crash": {
+   "title": "EC core halted at address {}",
+   "unknown_instruction": "The emulator does not know this instruction. Nothing after it would be reliable, so it stops.",
+   "stopped": "Nothing after this point would be reliable.",
+   "error": "An error in the program itself.",
+   "again": "Start over"
+  },
+  "names": {
+   "title": "Signal names",
+   "simple": "Plain words",
+   "both": "Both names",
+   "real": "Schematic names",
+   "unknown": "name unknown",
+   "search": "Find a signal or register",
+   "card": {
+    "gives": "Driven by",
+    "hears": "Read by",
+    "one": "1 means",
+    "zero": "0 means",
+    "when": "When",
+    "lost": "If lost",
+    "pin": "Pin in the firmware",
+    "source": "Name source",
+    "checked": "Verified",
+    "unchecked": "only by running the firmware, not verified on the board",
+    "hash": "# in a name means active low. For SUSB_EC#, SUSC_EC#, LCD_BACKOFF# and OP_SD# the name itself says “sleep”, “backlight off” or “shut down”, so 0 turns things off and 1 turns them on.",
+    "close": "Close"
+   },
+   "keys": "Show keyboard columns and rows ({} lines)",
+   "open": "Show all signals and registers, search"
+  },
+  "restart_more": "Everything at defaults: intact circuit, unpatched firmware",
+  "strange": "We have not seen this build before and have not tested it. The addresses were searched for in its code; not found: {}. Anything missing is shown as a dash: without the addresses of the state and the stage, the page cannot tell where startup stalled.",
+  "speed_more": "How fast time runs inside: ×0.1 is slow and detailed, “max” skips the waiting",
+  "intro": {
+   "text": "The embedded controller (EC) is a small chip on the laptop board: it turns the laptop on and looks after the battery and the keyboard. Here its real firmware runs from your file, while the battery, the charger, the rails and the PCH around it are a model. “Bus traffic” on the right shows every command the firmware sends to the charger: click a line to open the instruction that sent it."
+  },
+  "flow_model": "from the model",
+  "own": {
+   "title": "Your values",
+   "hint": "Move a slider or type a number: the other rows follow. A lock holds a number even if it conflicts with the rest; use it to simulate a sensor that misreports or a depleted cell. Temperature, sensor readings and charge current lock themselves as soon as you change them.",
+   "reset": "reset",
+   "reset_all": "Reset all",
+   "auto": "auto",
+   "groups": {
+    "source": "AC adapter",
+    "laptop": "Laptop",
+    "battery": "Battery",
+    "current": "Currents and sensors"
+   },
+   "rows": {
+    "source_volts": [
+     "Adapter voltage",
+     "V"
+    ],
+    "source_watts": [
+     "Adapter rating",
+     "W"
+    ],
+    "cpu_watts": [
+     "CPU power draw",
+     "W"
+    ],
+    "rest_watts": [
+     "Power draw of everything else",
+     "W"
+    ],
+    "cpu_temp": [
+     "CPU temperature",
+     "°C"
+    ],
+    "charge": [
+     "Charge",
+     "%"
+    ],
+    "volts": [
+     "Battery voltage",
+     "mV"
+    ],
+    "cell1": [
+     "Cell 1",
+     "mV"
+    ],
+    "cell2": [
+     "Cell 2",
+     "mV"
+    ],
+    "battery_temp": [
+     "Battery temperature",
+     "°C"
+    ],
+    "ask_current": [
+     "Requested charge current",
+     "mA"
+    ],
+    "ask_voltage": [
+     "Requested voltage",
+     "mV"
+    ],
+    "charge_current": [
+     "Actual charge current",
+     "mA"
+    ],
+    "shunt_in": [
+     "Input sense amplifier reads",
+     "mA"
+    ],
+    "shunt_bat": [
+     "Battery sense amplifier reads",
+     "mA"
+    ],
+    "gauge": [
+     "Current reported by battery",
+     "mA"
+    ],
+    "shunt_in_r": [
+     "Input sense resistor",
+     "mΩ"
+    ],
+    "shunt_bat_r": [
+     "Charge sense resistor",
+     "mΩ"
+    ]
+   },
+   "lock": {
+    "close": "lock: the number will stay fixed whatever the others do",
+    "open": "unlock: the number will follow the others again",
+    "agrees": "locked. The rest is still consistent with this number",
+    "argues": {
+     "charge": "locked: the charge reading is wrong, the real value is {}%",
+     "volts": "locked: the charge and current would give {} mV",
+     "cell1": "locked: the charge and current would give {} mV",
+     "cell2": "locked: the charge and current would give {} mV",
+     "cpu_temp": "locked: on its own it would settle at {} °C",
+     "ask_current": "locked: the battery itself would request {} mA",
+     "ask_voltage": "locked: the battery itself would request {} mV",
+     "charge_current": "locked: the charger itself would supply {} mA",
+     "shunt_in": "locked, the sensor misreports: at the real current it would read {} mA",
+     "shunt_bat": "locked, the sensor misreports: at the real current it would read {} mA",
+     "gauge": "locked, the battery misreports: the real value is {} mA"
+    }
+   },
+   "notes": {
+    "below": "the charge is at 0% and the voltage is lower still: such a battery cannot run the laptop",
+    "above": "the charge is at 100% and the voltage is higher still: only an overcharged battery gets there",
+    "flat": "the curve is nearly flat here: 10 mV is {}% of charge. Voltage cannot tell you the charge here, so the charge moves in large steps",
+    "sum": "both cells are locked, and the voltage is their sum. Unlock a cell and it will move",
+    "held": "the charger regulates at {} mV and will not go higher, however much the charge grows",
+    "throttle": "a real CPU starts throttling itself at about {} °C. The model does not do this",
+    "stopped_no_battery": "no charge current: there is no battery",
+    "stopped_no_adapter": "no charge current: the charger does not accept the adapter",
+    "stopped_ilim": "no charge current: the current limit on ILIM is zero",
+    "stopped_full": "no charge current: battery full",
+    "stopped_forbidden": "no charge current: charge is currently inhibited by the firmware",
+    "stopped_no_order": "no charge current: the firmware has not written a charge current yet",
+    "stopped_watchdog": "no charge current: the charger watchdog timer expired, the firmware has not refreshed the charge settings in time",
+    "stopped_other": "no charge current right now"
+   },
+   "unguarded": "Battery protection off",
+   "who": "Who noticed: ",
+   "after": "the firmware within these 10 seconds (may be a coincidence): ",
+   "word": "words {}",
+   "pin": "pin {} → {}",
+   "fan": "fan PWM duty {} → {}",
+   "read_only": "the firmware read this and did nothing",
+   "blind": "the firmware cannot see this, there will be no reaction",
+   "wait": "waiting to see what the firmware does…",
+   "no_ask": "this firmware build does not ask for the temperature over the line we model",
+   "off": "the laptop is unpowered, the firmware is not running",
+   "source": {
+    "ok": "the charger accepted the adapter",
+    "absent": "the adapter is unplugged",
+    "low": "the charger does not accept the adapter: voltage below {} V",
+    "high": "the charger disconnected the adapter: above {} V, reconnects below {} V",
+    "tripped": "the adapter was overloaded and shut down, it will retry in a second",
+    "delay": "the charger sees the adapter and is waiting out the ACOK deglitch time",
+    "retry": "the input FETs do not turn on",
+    "latched": "input latched off, unplug the adapter"
+   },
+   "trips": "shutdowns: {}",
+   "helping": "the battery supplements the adapter: the firmware allowed it (bit 2 of 0x37)",
+   "short": "no power is left for charging, the charger reduced the current to zero",
+   "prochot": "the charger requests CPU throttling (PROCHOT)",
+   "guards": {
+    "high": "battery overvoltage protection: requests 0 A",
+    "low": "battery undervoltage protection: it cannot run the laptop",
+    "hot": "battery over-temperature: requests 0 A",
+    "cold": "battery under-temperature: requests 0 A"
+   },
+   "believe": {
+    "shunt_in": "the charger believes it: it reduces the charge current based on this sensor",
+    "shunt_bat": "the charger believes it: it adjusts the current until the sensor reads the programmed value",
+    "gauge": "the firmware believes it: the battery is its only source for the battery current",
+    "charge_current": "the current is what you set, the charger ignores the programmed value",
+    "shunt_in_r": "the charger assumes a 10-mΩ sense resistor, so its input current limits change in inverse proportion to the resistance",
+    "shunt_bat_r": "the charger assumes a 10-mΩ sense resistor: the real charge current changes in inverse proportion to the resistance, while the battery reports the truth"
+   },
+   "same": "nothing changed for the firmware: it only sees “adapter present” or “adapter absent”",
+   "proof": {
+    "go": "Is this really the cause?",
+    "busy": "Replaying the run twice…",
+    "title": "Replayed the run with and without the change: ",
+    "because": "only with your change: ",
+    "gone": "only without it: {}",
+    "fan": "fan PWM duty is {} without the change and {} with it",
+    "status": "the laptop ended up in a different state: {}",
+    "same": "Replayed the run with and without the change: no difference. Everything listed above happens without it too.",
+    "small": "the words and pins are the same",
+    "none": "This change was not found in the recorded run.",
+    "sleeping": "The laptop is off: turn it on and try again."
+   },
+   "sleeping": "the laptop is off, the firmware is not asking for the CPU temperature now",
+   "rest": "{} more rows: cells, sensors, sense resistors, battery requests",
+   "locked": "Locked: {}",
+   "changed": "Changed: {}"
+  },
+  "inside": {
+   "title": "Inside the power path: charger",
+   "source": "Adapter",
+   "volts": "At the DC jack",
+   "acdet": "ACDET: adapter voltage after the divider",
+   "regn": "REGN: the charger is awake",
+   "acok": "ACOK: adapter present",
+   "input": "Adapter current",
+   "battery": "Battery current",
+   "sign": "plus is charging, minus is discharging",
+   "drop": "{} mV across the sense resistor",
+   "sensor": "sense amplifier reads {} mA",
+   "prochot": "PROCHOT",
+   "quiet": "not asserted",
+   "states": {
+    "ok": "valid",
+    "absent": "unplugged",
+    "low": "not valid, too low",
+    "high": "disconnected, overvoltage",
+    "tripped": "overloaded, waiting to retry",
+    "delay": "ACOK deglitch time running",
+    "retry": "input FETs do not turn on, retrying",
+    "latched": "input latched off"
+   },
+   "pins": {
+    "INPUT": [
+     "Charger input",
+     "A/D_DOCK_IN"
+    ],
+    "BUS": [
+     "Laptop system rail",
+     "AC_BAT_SYS"
+    ],
+    "VCC": [
+     "Charger supply",
+     "VCC"
+    ],
+    "ACDET": [
+     "Adapter voltage after the divider",
+     "ACDET"
+    ],
+    "REGN": [
+     "Charger is awake",
+     "REGN"
+    ],
+    "ACOK": [
+     "Adapter present",
+     "ACOK"
+    ],
+    "AC_IN": [
+     "The same for the EC, 0 means adapter present",
+     "AC_IN_OC#"
+    ],
+    "ACDRV": [
+     "Input FET gate drive",
+     "ACDRV"
+    ],
+    "BATDRV": [
+     "Battery FET gate drive",
+     "BATDRV"
+    ],
+    "ILIM": [
+     "Charge current limit set by resistors",
+     "ILIM"
+    ],
+    "IADP": [
+     "Adapter current as a voltage",
+     "IADP"
+    ]
+   },
+   "closed": "off",
+   "jerks": "retries every 1.3 s",
+   "unsure": "value uncertain",
+   "unsteady": "the solver did not converge, some of the numbers are unreliable",
+   "should": "should be {}",
+   "fault": "Fault to create near the charger",
+   "faults": {
+    "none": "no fault",
+    "jack": "jack-detect contact not closed",
+    "heat": "input over-temperature sensor tripped",
+    "bus_short": "system rail shorted to ground",
+    "top_open": "ACDET top resistor open",
+    "bottom_open": "ACDET bottom resistor open",
+    "acok_open": "ACOK pull-up open",
+    "ilim_open": "ILIM resistor open",
+    "gate_leak": "input FETs do not turn on: gate leakage",
+    "switch_short": "input FET shorted (ACFET)"
+   },
+   "signs": {
+    "none": "",
+    "jack": "The adapter is plugged in, but ACDET is about 0.66 V: the charger thinks the plug is being pulled out. REGN may or may not be up.",
+    "heat": "ACDET is 1.95 V instead of 2.63 V: the input FETs are off although REGN is up. Once the sensor cools down, they turn on by themselves.",
+    "bus_short": "The system rail is at 0 V, ACDET is about 1.7 V, REGN is up. The adapter is not valid, and the laptop does not run on battery either.",
+    "top_open": "ACDET, REGN and ACOK are at zero although the adapter is plugged in. The system rail is at about 3.2 V without a battery and at the battery voltage with one.",
+    "bottom_open": "ACDET is above normal. How far, the model cannot say: it is beyond the rating of the pin.",
+    "acok_open": "The adapter voltage is on the system rail, but the EC does not see the adapter: AC_IN_OC# is at 3.3 V, no charging.",
+    "ilim_open": "Everything looks normal, but there is no charging. ILIM is at zero.",
+    "gate_leak": "ACDET and ACOK are normal, but the adapter voltage does not reach the system rail. After seven failed attempts, 8–9 seconds, the input latches off until the adapter is unplugged.",
+    "switch_short": "The adapter voltage reaches the system rail even when the charger keeps the input off. With a normal adapter you will not notice: set the adapter voltage to 15 V."
+   },
+   "latched": {
+    "gate": "Latched off: seven failed attempts to turn on the input FETs. Unplug the adapter and plug it back in.",
+    "acoc": "Latched off by input overcurrent: the adapter was supplying too much. Unplug the adapter and plug it back in."
+   },
+   "rows": "Pin or point",
+   "path": "does not reach the CPU: +5VS is missing",
+   "no_adapter": "This fault cannot be seen without the adapter: plug it in.",
+   "sag": "adapter voltage sag",
+   "chip_off": "unpowered",
+   "notes": {
+    "ACOK": "Expected 6 V. The cause of the lower reading is unknown",
+    "ILIM": "The resistors give 1.18 V. The cause of the higher reading is unknown"
+   },
+   "unmeasured": "not measured"
+  },
+  "values": {
+   "title": "Board values",
+   "hint": "The expected numbers come from the boardview, a datasheet or a calculation; two PCH timings were fitted to the captures. Where there is a measurement, the model uses it, and the difference is shown here. Measurements of 31 December 2026: adapter connected, no battery, laptop running.",
+   "cols": [
+    "What",
+    "Expected",
+    "Measured",
+    "Difference",
+    "Source"
+   ],
+   "none": "not measured",
+   "open": "Show {} numbers: expected, measured, source"
+  },
+  "rails": {
+   "title": "Rails in sequence",
+   "intro": "Click a point and the meter on the right shows the voltage: what it is now and what it would be on a good board. The sequence and the voltages come from the boardview and datasheets. +5VSUS, +3VA_DSW, +1.8VSUS and +1.2V were measured with a multimeter on 31 December; the other points have not been measured yet.",
+   "groups": {
+    "command": "EC enable signals",
+    "standby": "Suspend rails",
+    "ready1": "Suspend power good",
+    "memory": "Memory rails",
+    "work": "S0 rails",
+    "ready2": "S0 power good",
+    "chipset": "What reaches the PCH"
+   },
+   "meter": "Multimeter",
+   "pick": "Choose a point on the left. Black probe to ground.",
+   "should": "Should be",
+   "now": "Now",
+   "same": "This is correct.",
+   "volts": "V",
+   "unknown": "undefined",
+   "cpu": "up, the CPU decides the voltage",
+   "why": {
+    "floats": "The line is floating: the pin is cut off and there is no pull resistor.",
+    "diode": "A diode holds the line low, so it reads 0.2–0.4 V rather than zero. The line itself will not tell you which input is low; it is: {}.",
+    "nopull": "0 V, not 0.2–0.4: there is nothing to pull it up. Check +3VS and the pull-up first.",
+    "held": "The line is held low by its own regulator, which is not ready.",
+    "chip": "The EC drives 3.3 V, but at the PCH a diode holds the line low: {}. With a 1-kΩ resistor and about 3 mA it reads 0.4–0.8 V there.",
+    "fault": "The fault is here: {}.",
+    "latch": "Protection tripped and latched off. The short is gone, but the rail stays down until the enable signal or the supply of the chip itself is removed: turn the laptop off and disconnect the adapter and the battery.",
+    "upstream": "This one is fine, but its supply or its enable signal is missing.",
+    "extra": "The voltage is present although the EC did not ask for it.",
+    "shorted": "The line is shorted to ground.",
+    "forced": "The line is shorted to 3.3 V: that is what the meter shows, whatever the board decides.",
+    "raised": "The signal is forced high: the line is at 3.3 V although its pull-up has no supply.",
+    "between": "Two lines are joined: one has a live pull-up, the pull-up of the other has no supply. The voltage there is not guaranteed."
+   },
+   "break": "Create a fault here",
+   "mend": "repair",
+   "kinds": {
+    "dead": "converter has no supply",
+    "en": "enable open",
+    "short": "output shorted to ground",
+    "held": "something holds the line low",
+    "pull": "pull-up open"
+   },
+   "list": "Active faults",
+   "none": "The rails are intact.",
+   "mend_all": "Repair all",
+   "latched": "Latched off: {}",
+   "latch_note": "A short on +5VSUS latches the regulator off. The datasheet does not make clear whether +3VA_DSW stays up in that case: here it does.",
+   "off": "The EC is unpowered, there are no enable signals.",
+   "unproved": "Calculated from the boardview and datasheets, not verified on the board.",
+   "proved": "The voltage was measured on the board. When it comes up and goes away is calculated.",
+   "held_now": "ALL_SYSTEM_PWRGD is now held low by: {}",
+   "all_ready": "All six lines are released.",
+   "if_lost": "If lost: "
+  },
+  "windows": {
+   "title": "What Windows sees",
+   "hint": "This shows only what the firmware provides. The real BIOS reads these bytes through ports 0x381 (page), 0x382 (offset) and 0x383 (data); we take them straight from EC memory. The firmware keeps the battery numbers even after the battery stops responding, so their age is shown next to them.",
+   "states": {
+    "off": "The laptop is off.",
+    "loading": "Windows is loading, about 8 seconds.",
+    "none": "The host came up without Windows: that is what you chose under “Faults”.",
+    "unchecked": "The place where this firmware puts its answers for Windows was not found in its code, so nothing is shown.",
+    "dead": "Reset is released, but the host did not start: memory or CPU rails are missing.",
+    "unproved": "We do not know this firmware’s code, or a byte in it was patched. The place for the answers was found, but there is nothing to check the numbers against yet: the battery has not reported them. So nothing is shown.",
+    "differs": "The place for the answers was found, but the numbers there do not match what the battery reported. So the place cannot be trusted, and nothing is shown."
+   },
+   "rows": {
+    "plugged": "AC adapter",
+    "state": "Battery",
+    "percent": "Charge",
+    "volts": "Battery voltage",
+    "current": "Battery current",
+    "full": "Full charge capacity",
+    "design": "Design capacity",
+    "cpu": "CPU temperature",
+    "fan": "Fan speed",
+    "lid": "Lid"
+   },
+   "cols": [
+    "What",
+    "Windows sees",
+    "Source"
+   ],
+   "place": "page 0x{}, offset 0x{} · memory 0x{}",
+   "yes": "online",
+   "no": "offline",
+   "no_battery": "cannot tell: without a battery the firmware does not set this flag",
+   "charging": "charging",
+   "discharging": "discharging",
+   "absent": "not present",
+   "raw": "code 0x{}",
+   "percent_from": "Windows divides the remaining capacity by the full charge capacity",
+   "no_cpu": "0: this firmware build does not put the temperature here",
+   "lid": "the firmware does not put the lid position here, only event 0x80 is sent",
+   "unit": {
+    "volts": "mV",
+    "current": "mA",
+    "full": "mAh",
+    "design": "mAh",
+    "cpu": "°C",
+    "fan": "rpm"
+   },
+   "events": "Events from the firmware",
+   "event": "Event 0x{}: {}",
+   "on": "The host enabled ACPI mode (CA 16)",
+   "silent": "The firmware set the flag but did not give an event number",
+   "none": "No events yet. Unplug the adapter or close the lid.",
+   "handler": "handler _Q{}",
+   "numbers": {
+    "A0": "power source changed",
+    "A1": "battery status changed",
+    "A3": "re-read adapter and battery status",
+    "80": "lid",
+    "B1": "cause not established, the X415EA BIOS has no handler for it"
+   },
+   "unknown": "number not decoded",
+   "old": "stale: the battery measured this {} s ago",
+   "never": "not read from the battery yet",
+   "turning": "still the old value: Windows has not received a new number yet",
+   "end": "this is the end of the scale, the real current may be higher",
+   "later": "You changed what starts after power-on. It takes effect after a restart."
+  },
+  "page_title": "Interactive Laptop Board Simulator: ASUS X415EA",
+  "head": {
+   "firmware": "Firmware",
+   "none": "none, load one",
+   "firmware_more": "Firmware files, passport, comparison",
+   "language": "Language",
+   "pages": "Sections",
+   "state_more": "Show where",
+   "busy": "Another long calculation is running. Wait for it to finish."
+  },
+  "can": {
+   "title": "You can:",
+   "board": "break rails and lines, probe with the multimeter, cut and short traces, change resistors. The laptop responds at once.",
+   "hood": "stop time, step through the code, change any byte, export the raw trace.",
+   "check": "repeat the tests from the real board on your firmware and see every mismatch; find out what was measured and what is assumed.",
+   "shelf": "drop a BIOS file or a flash dump here and find out what the firmware does; compare two; run any of them."
+  },
+  "first": {
+   "title": "Change one byte of the real firmware",
+   "lead": "The embedded controller code from your file runs here, instruction by instruction. Change one byte in it, and a key types a different letter.",
+   "no_image": "The embedded controller code from your file will run here. You need a BIOS file from the ASUS website or a flash dump.",
+   "why": {
+    "no_table": "The key table was not found in this firmware, so no byte is changed here: that would be a guess. There is another first experiment: unplug the adapter and see what the firmware tells the charger.",
+    "strange_table": "The key table was found, but it does not match either of our two keyboards, so no byte is changed here. There is another first experiment: unplug the adapter and see what the firmware tells the charger."
+   },
+   "byte": "Byte in the firmware",
+   "show_byte": "Show in memory",
+   "key": "Key",
+   "typed": "The laptop typed",
+   "place": "column {}, row {}",
+   "sent": "firmware sent {}",
+   "not_yet": "key not pressed yet",
+   "go": "Change the byte",
+   "again": "Change it again",
+   "back": "Put it back",
+   "load": "Load firmware",
+   "other": "Unplug the adapter",
+   "pick": "{} types",
+   "yours": "Your file is untouched, only the copy in memory is changed. Now press {} yourself, with the mouse or on your keyboard.",
+   "returned": "The byte is back, and {} types itself again.",
+   "strange": "The firmware did not respond as the table suggests: it treats this position in a special way.",
+   "more": "What is going on here"
+  },
+  "about": {
+   "what": "The embedded controller here is real: the code from your file is executed. Everything around it is a model, and every number carries a sign that says where it comes from.",
+   "nothing_leaves": "Your files stay on this computer.",
+   "independent": "Independent project, not affiliated with or endorsed by ASUS. ASUS is a trademark of its owner, used only to name the laptop model.",
+   "emulator": "The chip core and peripherals come from the project"
+  },
+  "site": {
+   "loading": "Loading Python: {} of {} MB. The simulator runs on it right in this page.",
+   "starting": "Starting Python…",
+   "failed": "The simulator could not start in this browser: {}. Use a recent Chrome, Edge or Firefox, or download the desktop version.",
+   "stopped": "The simulator in this page has stopped: {}. Reload the page.",
+   "reload": "Reload",
+   "old": "This browser cannot run the simulator: it is too old or WebAssembly is turned off. Use a recent Chrome, Edge or Firefox.",
+   "file": "This page does not work when opened directly from a folder. Start a local web server: python tools/build_site.py --pyodide … --serve 8830",
+   "no_script": "The simulator needs JavaScript.",
+   "begins": "Loading…",
+   "pace": "Here the simulator runs as fast as this computer allows. ×5 and “max” may be out of reach; the actual speed is shown next to the clock.",
+   "remember": "Remember the file in this browser",
+   "remember_more": "Off: the file is forgotten when the page is closed.",
+   "kept": "Stored in this browser only: {}",
+   "forget": "Forget",
+   "forgotten": "Stored files deleted from this browser.",
+   "not_kept": "The browser did not store the file: there is no space or storage is turned off.",
+   "cancel": "Cancel",
+   "cancelled": "Cancelled.",
+   "passport": "Takes one to several minutes, depending on this computer: the firmware goes through a few hundred short runs. The laptop keeps running meanwhile.",
+   "download": "Download the desktop version",
+   "download_more": "It is about one and a half times faster on the same computer. Needs Python 3.10 or newer."
+  },
+  "passport": {
+   "title": "Passport",
+   "intro": "What this firmware does. Nothing is taken from its name: each line was either read in the bytes of the file or seen when the firmware was run on our model of the board. Whatever was not found says so.",
+   "make": "Create passport",
+   "again": "Run again",
+   "long": "Add the long test (one more minute)",
+   "long_more": "The CPU does not report its temperature for more than four minutes of simulated time",
+   "text": "Save as text",
+   "json": "Save JSON",
+   "idle": "Takes about a minute: the firmware goes through a few hundred short runs. The bench slows down meanwhile.",
+   "now": "Now: {}",
+   "now_short": "Starting…",
+   "native_now": "Done. Now the same for the native firmware, to compare…",
+   "nothing": "not found",
+   "skipped": "not tested yet: this is a long test with a button of its own",
+   "how": {
+    "code": "read in the code",
+    "both": "found by running, instruction found in the code",
+    "run": "found by running",
+    "table": "from the list of known builds, by fingerprint"
+   },
+   "groups": {
+    "what": "What it is",
+    "keys": "Keyboard",
+    "limits": "Thresholds",
+    "talk": "Talking to the battery, the charger and Windows",
+    "waits": "How long it waits for signals (started on battery, with the button)",
+    "guards": "Protection and fan"
+   },
+   "items": {
+    "build": "Build",
+    "start": "First instructions",
+    "addresses": "Where things are",
+    "keys": "Key table",
+    "typed": "Every key, one by one",
+    "windows": "Numbers for Windows",
+    "polls": "Battery polling",
+    "rating": "Input current limit by board rating code",
+    "charge": "Charge level that changes the settings",
+    "heat": "Hot thermistor",
+    "step": "Current step when the adapter returns",
+    "hold": "Button held, PCH not responding",
+    "fan": "Fan",
+    "blind": "CPU does not report its temperature"
+   },
+   "wait": "Late signal: {}",
+   "chassis": {
+    "14": "14″ keyboard",
+    "15": "15″ keyboard"
+   },
+   "whole": "Known fingerprint, the image is intact",
+   "main": "{} instructions to the main loop, {} s of simulated time",
+   "no_main": "main loop not found",
+   "first": "First instruction: {}",
+   "main_list": "The address of the main loop comes from the list of known builds; the run only reached it",
+   "every": "all {} found",
+   "some": "{} of {} found",
+   "confirmed": "the code search found the same place",
+   "only_table": "from the list only: the code search did not find it",
+   "keys": "{}: {} of 26 letters have their standard PS/2 codes",
+   "strange_keys": "found, but it matches neither of our two keyboards",
+   "keys_more": "At address {}, 128 positions, {} empty. The other letters use the firmware’s own codes",
+   "typed": "{} of {} type what is printed on them, {}",
+   "other": "Otherwise:",
+   "windows": "writes them to the usual page",
+   "windows_more": "{} numbers, memory from address {}",
+   "period": "asks every {}",
+   "silent": "polls a silent battery every {}, and every {} while the laptop is on",
+   "full": "full current {}",
+   "first_words": "First words to the charger:",
+   "wake": "Wakes a silent battery with:",
+   "from": "from {}",
+   "rating_more": "Codes were tried in steps of 64, then each edge was found by bisection. A step narrower than 64 codes could be missed",
+   "charge": "from {}",
+   "heat": "charging enabled from code {}",
+   "compare": "Decided by the instruction at {}: {}",
+   "steps": "yes, at {}",
+   "no_step": "none: from the small current straight to the full one",
+   "holds": "did not turn off by itself in {}",
+   "lets_go": "turns the rails off by itself after {}",
+   "goes_out": "turns the laptop off by itself at {} of simulated time",
+   "fan": "asks for the CPU temperature and controls the fan by itself",
+   "no_fan": "does not ask for the temperature over the line we model",
+   "late": "starts even when the signal is {} late",
+   "gives_up": "starts when the signal is up to {} late, but not later",
+   "stage": "Waits at stage {}: {}",
+   "differs": "Differences from the native {}: {}",
+   "same": "Behaves like the native {}",
+   "is_native": "This is the native firmware for X415EA",
+   "no_native": "To see how it differs from the native firmware, load that too: X415EA",
+   "not_native": "differs from native"
+  }
+ },
+ "facts": [
+  [
+   "fw",
+   "Charger words, the order in which rails are enabled, LED blinking, scan codes, charge inhibit, waiting for a missing signal: all of this is done by the code from your file. A word is a two-byte number in a charger register."
+  ],
+  [
+   "fw",
+   "The fan on X415EA.307: the firmware reads the CPU temperature, measures the speed and sets the PWM duty itself. It settles at about 2500 and 2820 rpm; 2420 and 2820 were captured on the board with a different build. The CPU temperature and the strength and inertia of the fan are ours."
+  ],
+  [
+   "rec",
+   "The fan on X515EAU.204: over the line we model, this build reads only the 100 °C limit and gets the temperature from somewhere else. That is why the speed is shown as captured: 2420 rpm, spin-up in about 12 s, up to 2820 after being slowed with a finger, then a drop to 2580 in 15 s."
+  ],
+  [
+   "meas",
+   "The charger words and the gaps between them on the “Validation” tab: logic analyzer, X415EA board, 31 December 2026."
+  ],
+  [
+   "meas",
+   "The battery responds as follows: full charge capacity 4027 mAh, design capacity 4730; registers 0x3F and 0x3E hold the voltages of its two cells, while 0x3D and 0x3C read zero; the status is 0x0080 when charging, 0x00C0 at rest and 0x01C0 when running on battery. In the standard, 0x0100 does not mean “running on battery”; it is REMAINING_TIME_ALARM: by estimate, less time is left than the value in register 0x02 (228 minutes). The capture cannot tell these explanations apart, and the model follows the standard. The battery first requests 0.32 A (0x0140), then 3.65 A (0x0E3D) and 8.60 V (0x2198)."
+  ],
+  [
+   "meas",
+   "The firmware set a charge current of 3.58 A, and the battery measured up to 3.55 A. This agrees with the conversion of word 0x14 to amperes used here."
+  ],
+  [
+   "own",
+   "The input and charge sense resistors are 10 mΩ each: the values are from the boardview and were not measured on the board. With these resistors, words 0x14 and 0x3F read directly in milliamperes, in steps of 64 and 128 mA. The same battery-side sense resistor is used for charge and discharge."
+  ],
+  [
+   "meas",
+   "A restart holds platform reset for 0.154 s. From PM_RSMRST# going high to SUSB_EC# going high, when powering on from the adapter: 0.418 s."
+  ],
+  [
+   "meas",
+   "Keys with X515EAU.204 firmware from another model: the prediction was written down first, then the video was recorded. For 23 keys the video shows both the key and the response, and all 23 are as predicted. The one miss is not among them: the down arrow, where we took the wrong one of its two matrix positions; fixed. The video does not show the responses of E–P in the top letter row (T and O were checked separately), the brackets, F4–F12, Insert and Print Screen."
+  ],
+  [
+   "meas",
+   "During the capture session the board contained X515EAU.204 firmware: the chip was read, and the EC region matched byte for byte. The thermistor footprints are unpopulated, and the first word corresponds to 45 W."
+  ],
+  [
+   "own",
+   "The native firmware for this board is X415EA.307. It has been in the board since 31 December 2026: sound works and the keyboard types correctly, according to the owner. There are no analyzer captures with it; all captures were taken earlier, with X515EAU.204 from another model."
+  ],
+  [
+   "meas",
+   "The sensor at 0x90 responds on the same two wires as the charger, but not before the power button is pressed: this is visible in the capture. It reports its ID (0xFE) as 0x50."
+  ],
+  [
+   "own",
+   "The sensor at 0x90 is connected to the bus through a FET switch turned on by +5VS, according to the boardview. Without +5VS the sensor does not respond, but it can still reset the board on over-temperature."
+  ],
+  [
+   "rec",
+   "Touchpad: the report bytes are as in the capture. The last four bytes have not been decoded and are shown as dashes."
+  ],
+  [
+   "own",
+   "The battery voltage was fitted to 25 measurements from the board between 14 and 45% charge: at rest, at −0.78 A and at +2 to +3.5 A. The largest error is 62 mV, the average is 30 mV, and the resistance came out at 0.18 Ω. Below 14% and above 45% the curve is assumed. A voltage that you set manually is the terminal voltage, and it does not change with current."
+  ],
+  [
+   "own",
+   "Our model decides when the battery requests full current: the firmware writes 0x0E00 to the charger after 2–3 s, on the board after 3.0–3.7 s."
+  ],
+  [
+   "own",
+   "Current according to the charger datasheet: when the adapter current reaches the limit in 0x3F, the charger reduces the charge current. If the firmware has enabled boost mode, from 107% of the limit (115% with bit 5 of 0x37 set) it takes the rest from the battery, but no more than word 0x39 allows. The 93% efficiency is assumed only for charging and for boost mode: the laptop itself is powered from the adapter directly."
+  ],
+  [
+   "own",
+   "Without the adapter, the EC loses power 0.6 s after the firmware drives B4 low and turns the rails off. This explains the capture in which all nine words started over when the adapter was connected. The voltage itself was not measured."
+  ],
+  [
+   "own",
+   "Power button on battery only: power returns first, and 0.4 s later the firmware sees the press. This moment was not captured on the board."
+  ],
+  [
+   "own",
+   "PCH: responds to the button within 20 ms, and after a 4 s hold turns the laptop off itself. If the PCH does not respond, the firmware turns the rails off after about 12 seconds, and that is its own decision; builds 308 and 309 did not do this in 15 seconds of holding."
+  ],
+  [
+   "own",
+   "Host: sets up the keyboard after 0.6 s and reports boot complete after 8 s. Sleep changes only the power draw and the fan: the rails stay up, as on the board."
+  ],
+  [
+   "own",
+   "The CPU answers temperature requests over PECI as described in public sources; the limit is 100 °C. If it does not respond, the firmware turns the rails off by itself after 256 s. Not verified on the board."
+  ],
+  [
+   "own",
+   "Full fan speed is assumed to be 5000 rpm, and tachometer pulses are converted as in the related IT83xx."
+  ],
+  [
+   "own",
+   "The charger is built from the public datasheet: thresholds, delays, latch-offs, register values at POR. There is no ripple, no PWM waveform and nothing beyond the datasheet limits. We did not find in the document what ACOK shows during a latch-off: here it stays as it was."
+  ],
+  [
+   "own",
+   "The core speed is assumed to be 2 million instructions per second; the real one is unknown and most likely higher. Intervals that the firmware measures with a hardware timer (battery polling once a second) do not depend on it and agree with the board. Anything it times by counting instructions may run several times faster on the board."
+  ],
+  [
+   "own",
+   "One byte on the bus is assumed to take 90 µs; waits and line pull-ups are not modeled."
+  ],
+  [
+   "own",
+   "For firmware from other models, the board around it remains X415EA. Their pins and sensors may be different. The rating and the Windows numbers from unknown firmware are shown only if they agree with what it did: with word 3F and with the battery responses."
+  ],
+  [
+   "own",
+   "The signal names were read from the boardview of this board. Only five lines have a pin number there; the others were matched by function. The lid pin B1 was first found by trying pins one by one, and the boardview name then confirmed it."
+  ],
+  [
+   "own",
+   "The rails are modeled from the boardview and datasheets: what enables what, what “power good” means and how long to wait. Of the rails, only four were checked with a multimeter. All jumpers on the board are assumed closed. The timings are on the “Validation” tab, in the table of board values."
+  ],
+  [
+   "own",
+   "ALL_SYSTEM_PWRGD is a diode wired-AND of six lines, pulled up to +3VS. +5VS, +1.8VS, +VTT and the CPU main rail are not part of it: it will not show that they are missing."
+  ],
+  [
+   "own",
+   "The pull resistors on the rail enable signals are from the boardview: 5VSUS_ON, 3VADSW_ON and VSUS_ON are pulled up, SUSB_EC# and SUSC_EC# are pulled down, 1.2V_ON has none. So for the first 20 ms, until the firmware takes over the pins, the pull-ups keep the suspend rails enabled. If a line is cut at the converter itself, the converter is assumed to be off. The button, lid and bus lines are assumed to be pulled up."
+  ],
+  [
+   "own",
+   "A bus that is held low or shorted: the controller inside the chip reports the error the same way as the related IT83xx. Not verified on this chip."
+  ],
+  [
+   "own",
+   "Rating divider: 100 and 56 kΩ are from the boardview of this board, we chose the other values. The divider is fed from 3.3 V, while the ADC full scale is 3.0 V: this is how related chips work, and the firmware thresholds (codes 341, 478, 751 and 887) then fall on round values of 1.00, 1.40, 2.20 and 2.60 V. By this calculation the code for this board is 404; it was not measured on the board."
+  ],
+  [
+   "own",
+   "The whole power path is solved every 20 ms: adapter and battery, FETs, system rail, what runs from it and how much it draws. If the load is more than the sources can carry, the system rail sags and everything shuts down together with the EC. There are no inductors and no ripple."
+  ],
+  [
+   "own",
+   "Some of the chip’s registers work here as plain memory. The “Under the hood” tab shows how many times the firmware has read them."
+  ],
+  [
+   "own",
+   "Not modeled: button and key bounce, keyboard backlight, sound, Wi-Fi and Windows itself. The host here is as simple as possible: it enables ACPI, queries the event number through port 0x66, gets the answer through 0x62 and re-reads the page. A click on the power button shorter than 0.2 s is held for 0.2 s: the firmware treats anything shorter as bounce."
+  ],
+  [
+   "fw",
+   "The firmware enables boost mode: from 41% charge it sets bit 2 in word 0x37. Below 41% the battery does not supplement the adapter."
+  ],
+  [
+   "fw",
+   "The battery itself is the firmware’s only source for the battery current (register 0x0A). If the battery supplies more than about 4.2 A, a few seconds later the firmware drives pin E7 low: according to the boardview this is a request for CPU throttling. Three tested builds do this. X415EA.307 and X515EA.307 also drive it low when the CPU is at 99 °C. X515EAU.204 drives it low by itself at about 32 seconds; we have not found out why."
+  ],
+  [
+   "fw",
+   "The firmware reads the battery voltage and temperature, but in our runs it never acted on them itself. It stops charging when the battery sets the OVER_TEMP_ALARM (0x1000) or FULLY_CHARGED (0x0020) bit, or requests 0 A."
+  ],
+  [
+   "own",
+   "The charger accepts the adapter when ACDET is above 2.4 V and the adapter voltage is above the battery voltage: from the measurement of this pin that is 17.8 V at the input, from the 127 and 20 kΩ resistors it is 17.6. It does not accept it at once: the first time after 0.15 s, later after 1.3 s. It disconnects when its own supply, after the diode, is above 26 V, which is about 26.3 at the charger input and 26.5 at the DC jack of a running laptop; it reconnects below 24 (the datasheet table gives about 25)."
+  ],
+  [
+   "own",
+   "The firmware sees neither the adapter voltage nor its current: all it knows about the adapter is whether it is present (AC_IN_OC#)."
+  ],
+  [
+   "own",
+   "The throttle request (PROCHOT) is asserted by the charger at the thresholds in words 0x3C and 0x3D; without the adapter it watches the battery discharge current and voltage. According to the boardview, it reaches the CPU through FETs that need +5VS. The firmware does not learn about it from the charger: it does not read word 0x3A."
+  ],
+  [
+   "own",
+   "An overloaded adapter shuts down after 0.1 s and retries a second later; the battery carries the laptop meanwhile. The charger does not know the adapter rating and will not start helping in advance: it looks only at the limit in 0x3F. Real adapters behave in different ways."
+  ],
+  [
+   "own",
+   "Battery protection: at 4.40 V per cell and above, at 60 °C and above, and at 0 °C and below it requests 0 A; at 2.80 V per cell and below it disconnects its output, which also stops boost mode. The status bits follow the Smart Battery standard; the thresholds are typical and were not verified on this battery. The protection can be turned off."
+  ],
+  [
+   "own",
+   "“Your values” are linked through the same battery and power model. Voltage is converted to charge using the battery curve, taking the current into account. Below 0 and above 100% the curve is extended with straight lines: nobody has measured them, they are only there so that every voltage has its place."
+  ],
+  [
+   "own",
+   "The CPU heats up from its own power draw: the temperature is a rough calculation from watts and fan speed. If you lock it, it stays where it is. The modeled CPU cannot throttle itself when it overheats."
+  ],
+  [
+   "own",
+   "The gap from SUSB_EC# to PLT_RST#: 0.243 s on the board, 0.244 here. The firmware times 0.233 s of it, the rest is the rails and the PCH; the PCH response time (7.7 ms) was fitted to this measurement."
+  ],
+  [
+   "own",
+   "The gap from the first charger word to PM_RSMRST#: 0.2406 and 0.2408 s on the board, 0.2442 here. The rail delays here are calculated, 1.5 and 8 ms, and were not fitted to the measurement."
+  ],
+  [
+   "own",
+   "When PCH_PWROK is lost while the laptop is running, the PCH immediately asserts platform reset: the Intel document says so. In the model, anything it had planned before the reset is canceled. What a real PCH does next has not been established, and from there the model simply waits."
+  ],
+  [
+   "own",
+   "The temperature sensor resets the EC by itself when it is hotter than the threshold. After power-up the threshold is 100 °C, set by a resistor; later the firmware writes 80. While it is hot, the laptop will not turn on. The registers are taken from a related sensor. Whether the sensor keeps its threshold after a reset has not been established: here it does, as long as it has power."
+  ],
+  [
+   "own",
+   "A long power-button hold resets the EC, the RTC and the BIOS settings without the firmware being involved. By calculation this happens at 13–28 seconds, here at 17. Not verified on the board."
+  ],
+  [
+   "fw",
+   "The firmware disables the charger watchdog timer (bits 14:13 of 0x12) and the MOSFET short protection (bits 7:6 of 0x37), and enables input overcurrent protection."
+  ],
+  [
+   "fw",
+   "The “What Windows sees” panel: the SCI# signal, the event numbers and all the values come from the firmware. The place where the answers are stored is searched for in the code of each build; it was verified by running X415EA.307, 308 and 309, X515EA.307 and 309, and X515EAU.204. X515EAU returns 0 instead of the CPU temperature."
+  ],
+  [
+   "own",
+   "The host enables ACPI mode with the message CA 16, 8 seconds after power-on. Without it the firmware does not send events. What sends it on a real laptop has not been established. Re-reading the numbers every 2 seconds is also our choice."
+  ],
+  [
+   "meas",
+   "The chip returns bit 1 of word 0x37 (boost mode active) as zero when the battery is not supplementing the adapter: this is so in all the captures."
+  ],
+  [
+   "own",
+   "When the battery supplements the adapter, the model returns one in bit 1 of word 0x37. This mode was never captured on the board."
+  ],
+  [
+   "own",
+   "The PCH timing was fitted to captures from the board. It is ready to continue startup 0.135 s after PM_RSMRST#: we had predicted 0.14–0.16, and on a capture not used for the fit 0.14 agreed and 0.16 did not. With that capture the range narrowed to 0.13–0.14. When the PCH powers the board on by itself, it does so within 0.3 s. What exactly it does during this time is unknown."
+  ],
+  [
+   "meas",
+   "The board powers on by itself when the adapter is connected. The owner has confirmed this. It is also on by default on the bench, as a checkbox on the “Power” card. In the scenarios and tests that begin with the adapter already connected and the laptop off, it is off: there a hand presses the button."
+  ],
+  [
+   "own",
+   "The gap from PM_RSMRST# to SUSB_EC# when powering on from the adapter: 0.418 s on the board, 0.410 here. The remaining 8 ms are unexplained."
+  ],
+  [
+   "own",
+   "If the button is pressed within the first 0.65 s after power is applied, the firmware here misses it: it is still identifying the battery. Not verified on the board."
+  ],
+  [
+   "meas",
+   "Multimeter, 31 December 2026, adapter connected, no battery, laptop running: 19.66 V at the DC jack, 19.43 at the charger input, 19.35 on the system rail; ACDET 2.626, REGN 6.00, ACOK 4.65, ILIM 1.38; +5VSUS 5.16, +3VA_DSW 3.38, +1.8VSUS 1.81, +1.2V 1.24. A diode of ALL_SYSTEM_PWRGD reads 0.23 V in diode test. Not measured: AC_IN_OC#, ALL_SYSTEM_PWRGD, the rating divider and anything that needs a battery."
+  ],
+  [
+   "own",
+   "From the DC jack to the system rail 0.31 V is lost: this is what the measurements gave. The current was not measured at the time, so the resistance is unknown, and the model subtracts the same amount at any current while the input FETs are on. On the board the loss is most likely smaller at a low current."
+  ],
+  [
+   "own",
+   "ACOK is 4.65 V on the board but 6 by calculation: it is pulled up to REGN through 100 kΩ. ILIM is 1.38 V, but the resistors give 1.18. The cause is unknown. The measured values are shown; in the model this difference does not affect what the charger decides."
+  ],
+  [
+   "own",
+   "A short on +3VSUS, +3VS or +5VS also brings down the regulator that feeds it: the FET between them is on and does not limit the current. This is our reasoning, the datasheets do not describe this case. We turn +VTT on together with ALL_SYSTEM_PWRGD, although on the board the CPU enables it. Without +1.2V or +2.5V startup stalls at stage 0x56. No signal watches +VTT: without it the reset is released, but the host does not start."
+  ],
+  [
+   "own",
+   "According to one forum post, with a faulty input over-temperature sensor ACDET was at 2.57 V. The schematic gives about 1.9, and so does the model. The discrepancy is unexplained."
+  ],
+  [
+   "own",
+   "Not established: whether a hot battery will cut off the current itself if communication with it is lost. Here it only requests 0 A, and without communication the charger keeps its last setting."
+  ],
+  [
+   "own",
+   "Not established: what the PCH does if only PM_SYSPWROK is lost while running. Here it does not notice."
+  ],
+  [
+   "own",
+   "Not established: whether the fan runs during sleep with the native firmware. On the board with X515EAU.204 it was stopped during sleep, while in the simulator with X415EA.307 it runs."
+  ],
+  [
+   "own",
+   "Not established: how much the laptop really draws from the battery. On the board at 44–45% it was about 0.78 A, while here the assumed 12 W gives 1.6 A."
+  ],
+  [
+   "fw",
+   "At about 32 seconds X515EAU.204 sends event 0xB1 by itself, even if nothing is touched. The cause has not been established, and the X415EA BIOS has no handler for it."
+  ],
+  [
+   "own",
+   "A battery that is “not responding” means only one thing: it does not respond on the bus. Its power wires are still connected: it powers the laptop and takes the charge current that the charger gives it. A sleeping battery with its output disconnected is a different case: use “removed” for that."
+  ],
+  [
+   "own",
+   "The backlight is powered from the system rail and enabled by SUSB_EC# and the EC. So it can be on even without +3VS: the screen glows, but there is no image."
+  ],
+  [
+   "fw",
+   "The first experiment: the position of the key is found in the key table of the loaded firmware, and the byte there is an ordinary PS/2 code. Only the copy in memory is changed; the firmware does the rest: it reads the new byte and sends a different code to the host."
+  ],
+  [
+   "own",
+   "The firmware passport: “read in the code” is a property of the file. “Found by running” is how this firmware behaves on our model of the board. Signals were made no more than 5 s late, and only when starting from the battery; the passport says nothing about longer delays. If you press the button while the firmware is still waiting for the suspend rails with the adapter connected, that press is lost here and a second one is needed. Not verified on the board."
+  ]
+ ],
+ "stage_real": {
+  "84": "SLP_S4#",
+  "85": "SLP_S3#",
+  "21": "eSPI"
+ },
+ "errors": {
+  "action": "Unknown command {}",
+  "option": "No such setting: {}",
+  "number": "A number is required: {}",
+  "range": "Number out of range: {}",
+  "whole": "An integer is required: {}",
+  "flag": "Yes or no is required: {}",
+  "choice": "No such choice: {}",
+  "text": "Latin letters, digits and symbols only, within the length limit: {}",
+  "fields": "Wrong kind of data: {}",
+  "address": "No such address: {}",
+  "bytes": "1 to 256 bytes are required{}",
+  "wire": "This cannot be done to this line: {}",
+  "replay": "The saved run is damaged or too long, at position {}. The current run was not changed.",
+  "image": "Load a firmware image first{}",
+  "size": "The request is too large{}",
+  "board_file": "Cannot read {}: there is a typo near line {}. Use a decimal point: 2.59, not 2,59.",
+  "board_shape": "Something is missing in file {}: {}. Change only measured and date.",
+  "board_value": "File {} has an invalid number: {} = {}. It must be a number without quotes, greater than zero. Zero on the board is a fault: create the same fault on the page, and keep the numbers of a good board in the file.",
+  "board_far": "File {} has a suspicious measurement: {}: measured {}, expected {}. A good board should not be off by more than a quarter. Check the point again; if the reading is right, this is probably a fault, not a calibration.",
+  "board_above": "The numbers in file {} contradict each other: {} = {}, but it is derived from “{}” = {}. It cannot be higher than its source.",
+  "board_refused": "The numbers in file {} contradict the board: ACDET comes out at {} V, but the adapter is accepted from {} V. A board with these numbers would not run from the adapter.",
+  "rewind_lost": "Cannot go back there: after {} s there were too many actions, and some were not recorded.",
+  "no_table": "The key table of this firmware could not be read, so the key experiment is not run{}"
+ },
+ "kin": {
+  "native": "native: built for this board",
+  "native_untested": "native: built for this board, but we have not tested this version",
+  "recorded": "from another model: X515EAU; it was in this board during the capture",
+  "related": "from a related model",
+  "older": "from a different board: 10th Gen Intel, while X415EA is 11th Gen. Can be run for comparison",
+  "unknown": "unknown"
+ },
+ "bits": {
+  "12": {
+   "title": "main charge options",
+   "fields": [
+    [
+     15,
+     15,
+     "Low power mode on battery",
+     [
+      "no",
+      "yes: some protections are off"
+     ]
+    ],
+    [
+     14,
+     13,
+     "Watchdog timer: if the firmware goes silent, charging stops",
+     [
+      "disabled",
+      "after 5 s",
+      "after 88 s",
+      "after 175 s"
+     ]
+    ],
+    [
+     9,
+     8,
+     "Switching frequency",
+     [
+      "600 kHz",
+      "800 kHz",
+      "1000 kHz",
+      "reserved"
+     ]
+    ],
+    [
+     5,
+     5,
+     "Discharge the battery with the adapter connected (LEARN mode)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     4,
+     4,
+     "IADP amplifier gain (adapter current output)",
+     [
+      "×20",
+      "×40"
+     ]
+    ],
+    [
+     3,
+     3,
+     "IDCHG amplifier gain (discharge current output)",
+     [
+      "×8",
+      "×16"
+     ]
+    ],
+    [
+     0,
+     0,
+     "Charge",
+     [
+      "enabled",
+      "inhibited"
+     ]
+    ]
+   ]
+  },
+  "14": {
+   "title": "charge current",
+   "fields": [
+    [
+     15,
+     13,
+     "Not used",
+     [
+      "valid",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word"
+     ]
+    ],
+    [
+     12,
+     6,
+     "Current with a 10-mΩ sense resistor",
+     {
+      "mul": 64,
+      "unit": "mA"
+     }
+    ]
+   ]
+  },
+  "15": {
+   "title": "charge voltage",
+   "fields": [
+    [
+     15,
+     15,
+     "Not used",
+     [
+      "valid",
+      "invalid: the chip rejects the word"
+     ]
+    ],
+    [
+     14,
+     4,
+     "Voltage",
+     {
+      "mul": 16,
+      "unit": "mV"
+     }
+    ]
+   ]
+  },
+  "3F": {
+   "title": "input current limit",
+   "fields": [
+    [
+     15,
+     13,
+     "Not used",
+     [
+      "valid",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word",
+      "invalid: the chip rejects the word"
+     ]
+    ],
+    [
+     12,
+     7,
+     "Current with a 10-mΩ sense resistor",
+     {
+      "mul": 128,
+      "unit": "mA"
+     }
+    ]
+   ]
+  },
+  "39": {
+   "title": "discharge current limit when the battery supplements the adapter",
+   "fields": [
+    [
+     15,
+     15,
+     "Not used",
+     [
+      "valid",
+      "invalid: the chip rejects the word"
+     ]
+    ],
+    [
+     14,
+     9,
+     "Current with a 10-mΩ sense resistor",
+     {
+      "mul": 512,
+      "unit": "mA"
+     }
+    ]
+   ]
+  },
+  "3B": {
+   "title": "charge options 1",
+   "fields": [
+    [
+     15,
+     14,
+     "Battery depletion threshold",
+     [
+      "59% of the charge voltage",
+      "63% of the charge voltage",
+      "67% of the charge voltage",
+      "71% of the charge voltage"
+     ]
+    ],
+    [
+     13,
+     12,
+     "Sense resistor ratio (RAC : RSR)",
+     [
+      "1 : 1",
+      "2 : 1",
+      "1 : 2",
+      "reserved"
+     ]
+    ],
+    [
+     11,
+     11,
+     "Discharge current output (IDCHG)",
+     [
+      "disabled",
+      "enabled"
+     ]
+    ],
+    [
+     10,
+     10,
+     "Total power monitor output (PMON)",
+     [
+      "disabled",
+      "enabled"
+     ]
+    ],
+    [
+     9,
+     9,
+     "PMON gain",
+     [
+      "0.25 µA/W",
+      "1 µA/W"
+     ]
+    ],
+    [
+     7,
+     7,
+     "Independent comparator reference",
+     [
+      "2.3 V",
+      "1.2 V"
+     ]
+    ],
+    [
+     6,
+     6,
+     "Independent comparator polarity",
+     [
+      "input above the reference: output is 0",
+      "input above the reference: output is 1"
+     ]
+    ],
+    [
+     5,
+     4,
+     "Independent comparator deglitch time",
+     [
+      "comparator disabled",
+      "1 µs",
+      "2 ms",
+      "5 s"
+     ]
+    ],
+    [
+     3,
+     3,
+     "Independent comparator latches the power path off",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     1,
+     1,
+     "Discharge SRN for shipping mode",
+     [
+      "no",
+      "yes, for 140 ms"
+     ]
+    ]
+   ]
+  },
+  "37": {
+   "title": "charge options 3",
+   "fields": [
+    [
+     15,
+     15,
+     "Discharge current regulation",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     12,
+     12,
+     "ACOK deglitch time: wait before accepting the adapter",
+     [
+      "150 ms",
+      "1.3 s"
+     ]
+    ],
+    [
+     11,
+     11,
+     "Adapter present (read only)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     10,
+     10,
+     "Input overcurrent protection (ACOC)",
+     [
+      "disabled",
+      "enabled"
+     ]
+    ],
+    [
+     9,
+     9,
+     "ACOC threshold",
+     [
+      "125% of ICRIT",
+      "200% of ICRIT"
+     ]
+    ],
+    [
+     7,
+     7,
+     "High-side MOSFET short protection (IFAULT_HI)",
+     [
+      "no",
+      "yes, 750 mV"
+     ]
+    ],
+    [
+     6,
+     6,
+     "Low-side MOSFET short protection (IFAULT_LO)",
+     [
+      "no",
+      "yes, 250 mV"
+     ]
+    ],
+    [
+     5,
+     5,
+     "Fast DPM threshold: battery starts to supplement the adapter",
+     [
+      "at 107% of the limit",
+      "at 115% of the limit"
+     ]
+    ],
+    [
+     4,
+     3,
+     "Fast DPM deglitch time",
+     [
+      "150 µs",
+      "250 µs",
+      "50 µs",
+      "50 µs"
+     ]
+    ],
+    [
+     2,
+     2,
+     "Hybrid power boost mode",
+     [
+      "disabled",
+      "enabled"
+     ]
+    ],
+    [
+     1,
+     1,
+     "In boost mode now (read only)",
+     [
+      "no",
+      "yes"
+     ]
+    ]
+   ]
+  },
+  "3C": {
+   "title": "PROCHOT options 0",
+   "fields": [
+    [
+     15,
+     11,
+     "Adapter peak current threshold (ICRIT), relative to 0x3F",
+     {
+      "icrit": true,
+      "none": "out of range"
+     }
+    ],
+    [
+     10,
+     9,
+     "ICRIT deglitch time",
+     [
+      "10 µs",
+      "100 µs",
+      "400 µs",
+      "800 µs"
+     ]
+    ],
+    [
+     7,
+     6,
+     "Voltage sag threshold on the battery side (VSYS)",
+     [
+      "5.75 V",
+      "6 V",
+      "6.25 V",
+      "6.5 V"
+     ]
+    ],
+    [
+     5,
+     5,
+     "PROCHOT pulse extension",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     4,
+     3,
+     "Minimum PROCHOT pulse width",
+     [
+      "100 µs",
+      "1 ms",
+      "10 ms",
+      "5 ms"
+     ]
+    ],
+    [
+     2,
+     2,
+     "Clear PROCHOT pulse",
+     [
+      "clear",
+      "idle"
+     ]
+    ],
+    [
+     1,
+     1,
+     "Deglitch time at 110% of the limit (INOM)",
+     [
+      "1 ms",
+      "60 ms"
+     ]
+    ]
+   ]
+  },
+  "3D": {
+   "title": "PROCHOT options 1",
+   "fields": [
+    [
+     15,
+     10,
+     "Battery discharge current that triggers PROCHOT (IDCHG)",
+     {
+      "mul": 512,
+      "unit": "mA"
+     }
+    ],
+    [
+     9,
+     8,
+     "IDCHG deglitch time",
+     [
+      "1.6 ms",
+      "100 µs",
+      "6 ms",
+      "12 ms"
+     ]
+    ],
+    [
+     6,
+     6,
+     "Trigger on the independent comparator",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     5,
+     5,
+     "Trigger on adapter peak current (ICRIT)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     4,
+     4,
+     "Trigger on adapter current above 110% of the limit (INOM)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     3,
+     3,
+     "Trigger on battery discharge current (IDCHG)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     2,
+     2,
+     "Trigger on voltage sag on the battery side (VSYS)",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     1,
+     1,
+     "Trigger on battery removal",
+     [
+      "no",
+      "yes"
+     ]
+    ],
+    [
+     0,
+     0,
+     "Trigger on adapter loss",
+     [
+      "no",
+      "yes"
+     ]
+    ]
+   ]
+  },
+  "3A": {
+   "title": "what triggered the throttle request (PROCHOT)",
+   "fields": [
+    [
+     6,
+     6,
+     "Independent comparator",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     5,
+     5,
+     "Adapter peak current (ICRIT)",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     4,
+     4,
+     "Adapter current above 110% of the limit (INOM)",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     3,
+     3,
+     "Battery discharge current (IDCHG)",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     2,
+     2,
+     "Voltage sag on the battery side (VSYS)",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     1,
+     1,
+     "Battery removed",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ],
+    [
+     0,
+     0,
+     "Adapter lost",
+     [
+      "not triggered",
+      "triggered"
+     ]
+    ]
+   ]
+  }
+ },
+ "format": {
+  "locale": "en-US",
+  "decimal": ".",
+  "thousands": "",
+  "percent": "{}%"
+ },
+ "console": {
+  "python": "Python 3.10 or newer is required.",
+  "about": "ASUS X415EA simulator running the real embedded controller firmware",
+  "file": "FILE",
+  "firmware": "BIOS from the ASUS website (.zip or the file inside it) or a flash dump; can be given more than once",
+  "port": "port of the page, 8810 by default",
+  "open": "open the page in a browser right away",
+  "lang": "language of the messages and of the page: en or ru",
+  "usage": "Specify a file: python check.py PATH [--full] [--lang ru]  or set the variable {}",
+  "of": "{} of {}",
+  "times": "{}: board {} s, simulator {} s",
+  "board": "board",
+  "sim": "simulator",
+  "seconds": "{} s"
+ },
+ "unit": {
+  "V": "V",
+  "A": "A",
+  "mA": "mA",
+  "mV": "mV",
+  "W": "W",
+  "kohm": "kΩ",
+  "C": "°C",
+  "s": "s",
+  "ms": "ms",
+  "B": "bytes",
+  "MB": "MB"
+ }
+}

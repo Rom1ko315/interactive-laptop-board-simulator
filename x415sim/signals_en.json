@@ -1,0 +1,1116 @@
+{
+ "about": "Plain and real name of every signal. real = null: the name is unknown. Edit it only here.",
+ "sources": {
+  "net": "Name from the boardview of this board. The pin number is also given there, in the name of the adjacent net",
+  "board": "Name from the boardview of this board. Matched to the firmware pin by function and behavior, not checked against the chip pinout",
+  "none": "Name unknown, the function is clear from the firmware behavior or from a capture from the board",
+  "own": "Our own name"
+ },
+ "register_source": "Charger register names: the public BQ24780S datasheet. Battery register names: the Smart Battery Data standard. The standard leaves registers 0x3C–0x3F to the manufacturer (OptionalMfgFunction4–1); this battery reports the voltages of its two cells in 0x3F and 0x3E.",
+ "signals": {
+  "B0": {
+   "simple": "AC adapter connected",
+   "real": "AC_IN_OC#",
+   "gives": "charger",
+   "hears": "EC",
+   "one": "no adapter",
+   "zero": "adapter present",
+   "when": "when the charger accepts the adapter, 0.15–1.3 s after it is connected",
+   "lost": "The firmware thinks there is no adapter: it inhibits charge, and without a battery it will not turn the board on at all.",
+   "source": "board",
+   "checked": "charger words matched the board"
+  },
+  "B1": {
+   "simple": "Lid open",
+   "real": "LID_SW#",
+   "gives": "Hall sensor",
+   "hears": "EC",
+   "one": "lid open",
+   "zero": "lid closed",
+   "when": "always",
+   "lost": "Only one position is left. If it is stuck at zero, the laptop runs but the screen is dark.",
+   "source": "board",
+   "checked": "the pin was found in a simulator run, the boardview name confirmed it"
+  },
+  "B3": {
+   "simple": "Power button",
+   "real": "PWR_SW#",
+   "gives": "button",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when pressed",
+   "lost": "The button does not work. Charging and the LEDs still do.",
+   "source": "board",
+   "checked": null
+  },
+  "B4": {
+   "simple": "EC power hold",
+   "real": "PS_ON",
+   "gives": "EC",
+   "hears": "EC 3.3 V supply",
+   "one": "held on",
+   "zero": "released",
+   "when": "while the EC needs to stay powered, especially on battery",
+   "lost": "Without the adapter the EC cuts its own power.",
+   "source": "board",
+   "checked": null
+  },
+  "B5": {
+   "simple": "Power button to PCH",
+   "real": "PM_PWRBTN#",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "right after the button press",
+   "lost": "The PCH never learns about the button: the suspend rails are up, but startup does not begin.",
+   "source": "net",
+   "checked": null
+  },
+  "C0": {
+   "simple": "Follows the backlight",
+   "real": null,
+   "gives": "EC",
+   "hears": "from memory of related chips: touchpad disable, TP_DISABLE#; not verified",
+   "one": "on",
+   "zero": "off",
+   "when": "at the end of startup",
+   "lost": "Unknown.",
+   "source": "none",
+   "checked": null
+  },
+  "C6": {
+   "simple": "Battery inserted",
+   "real": "BAT1_IN_OC#",
+   "gives": "battery connector",
+   "hears": "EC",
+   "one": "no battery",
+   "zero": "battery present",
+   "when": "as soon as the battery is inserted",
+   "lost": "The firmware will not address the battery at all: no charging.",
+   "source": "board",
+   "checked": null
+  },
+  "D1": {
+   "simple": "AC present to PCH",
+   "real": "ME_AC_PRESENT",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "adapter present",
+   "zero": "no adapter",
+   "when": "after the adapter is connected",
+   "lost": "The PCH thinks it is running on battery.",
+   "source": "board",
+   "checked": null
+  },
+  "D5": {
+   "simple": "Enable sound",
+   "real": "OP_SD#",
+   "gives": "EC",
+   "hears": "audio amplifier",
+   "one": "sound on",
+   "zero": "amplifier shut down",
+   "when": "at the end of startup",
+   "lost": "The speakers are silent.",
+   "source": "board",
+   "checked": null
+  },
+  "I4": {
+   "simple": "DSW and 5 V suspend rails good",
+   "real": "3VA_DSW_PWRGD",
+   "gives": "one chip for +5VSUS and +3VA_DSW, one signal for both",
+   "hears": "EC",
+   "one": "good",
+   "zero": "not good",
+   "when": "the very first, before the button, when both 3VA_DSW and 5VSUS are up",
+   "lost": "The firmware stalls at stage 0x50 and does not respond to the button. The PCH also stays in reset.",
+   "source": "net",
+   "checked": "the stage was seen only in a simulator run"
+  },
+  "I1": {
+   "simple": "3.3 V and 1.8 V suspend rails good",
+   "real": "3VSUS_PWRGD",
+   "gives": "combined signal: +3VSUS and +1.8VSUS",
+   "hears": "EC",
+   "one": "good",
+   "zero": "not good",
+   "when": "before the button, about 8 ms after VSUS_ON",
+   "lost": "The firmware stalls at stage 0x51. Measure both rails: 3.3 V may be fine while 1.8 V is the cause.",
+   "source": "board",
+   "checked": "the stage was seen only in a simulator run"
+  },
+  "I2": {
+   "simple": "Combined power good",
+   "real": "ALL_SYSTEM_PWRGD",
+   "gives": "six lines through diodes, with a pull-up to +3VS",
+   "hears": "EC",
+   "one": "good",
+   "zero": "not good",
+   "when": "after the button, when all six lines are good and +3VS is up",
+   "lost": "The CPU will not start: the firmware waits at stage 0x56. If a diode holds the line low, it reads 0.2–0.4 V; if +3VS is missing, 0.",
+   "source": "board",
+   "checked": "the stage was seen only in a simulator run"
+  },
+  "I3": {
+   "simple": "CPU main rail good",
+   "real": "IMVP9_PWRGD",
+   "gives": "CPU voltage regulator",
+   "hears": "EC",
+   "one": "good",
+   "zero": "not good",
+   "when": "after the button, about 1.6 ms after ALL_SYSTEM_PWRGD",
+   "lost": "The firmware waits at stage 0x57. The PM_PWROK line to the PCH is also held low.",
+   "source": "board",
+   "checked": "the stage was seen only in a simulator run"
+  },
+  "E3": {
+   "simple": "Enable 5 V suspend rail",
+   "real": "5VSUS_ON",
+   "gives": "EC",
+   "hears": "5 V converter",
+   "one": "enable",
+   "zero": "disable",
+   "when": "before the button",
+   "lost": "5VSUS is missing, and with it the shared 3VA_DSW_PWRGD: the firmware stalls at stage 0x50. Has a pull-up: with the EC pin lifted, 5 V is always on.",
+   "source": "board",
+   "checked": null
+  },
+  "E4": {
+   "simple": "Enable 3.3 V and 1.8 V suspend rails",
+   "real": "VSUS_ON",
+   "gives": "EC",
+   "hears": "3VSUS load switch and 1.8VSUS regulator",
+   "one": "enable",
+   "zero": "disable",
+   "when": "before the button",
+   "lost": "3VSUS_PWRGD never arrives, the firmware stalls at stage 0x51. Has a pull-up: with the pin lifted, the rails are always on.",
+   "source": "board",
+   "checked": null
+  },
+  "E5": {
+   "simple": "Enable first 3.3 V rail (DSW)",
+   "real": "3VADSW_ON",
+   "gives": "EC",
+   "hears": "3VA_DSW regulator",
+   "one": "enable",
+   "zero": "disable",
+   "when": "before the button, the very first",
+   "lost": "3VA_DSW_PWRGD never arrives, the firmware stalls at stage 0x50. Has a pull-up: with the pin lifted, the rail is always on.",
+   "source": "board",
+   "checked": null
+  },
+  "E1": {
+   "simple": "Enable USB power",
+   "real": "SUSC_EC#",
+   "gives": "EC",
+   "hears": "USB and Type-C power, I/O board",
+   "one": "enable",
+   "zero": "disable",
+   "when": "right after the button press",
+   "lost": "USB and Type-C stay unpowered. Startup is not affected, the firmware does not check it. This line does not control memory, although its name suggests it.",
+   "source": "net",
+   "checked": null
+  },
+  "E2": {
+   "simple": "Enable memory rails",
+   "real": "1.2V_ON",
+   "gives": "EC",
+   "hears": "1.2 V and 2.5 V converters",
+   "one": "enable",
+   "zero": "disable",
+   "when": "right after the button press",
+   "lost": "1.2 V and 2.5 V are missing, ALL_SYSTEM_PWRGD never goes high: the firmware stalls at stage 0x56. The line has no pull resistor: with the pin lifted, it floats.",
+   "source": "board",
+   "checked": null
+  },
+  "E0": {
+   "simple": "Enable S0 rails",
+   "real": "SUSB_EC#",
+   "gives": "EC",
+   "hears": "+3VS, +5VS and +1.8VS load switches",
+   "one": "enable",
+   "zero": "disable",
+   "when": "a fraction of a second after the button",
+   "lost": "The +3VS, +5VS and +1.8VS load switches are off, the firmware stalls at stage 0x56. Has a pull-down: with the pin lifted, the rails are off.",
+   "source": "net",
+   "checked": "captured with the analyzer on 31 December"
+  },
+  "H3": {
+   "simple": "PCH may start",
+   "real": "PM_RSMRST#",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "allowed",
+   "zero": "reset",
+   "when": "before the button, when the suspend rails are good",
+   "lost": "The PCH stays in reset and does not see the button. At the PCH end this line is also held low if 3VA_DSW_PWRGD or VCCIN_AUX power good is missing: the EC pin is at 3.3 V, but the PCH sees 0.4–0.8.",
+   "source": "board",
+   "checked": "captured with the analyzer on 31 December"
+  },
+  "H4": {
+   "simple": "DSW power OK to PCH",
+   "real": "DPWROK_EC",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "good",
+   "zero": "not good",
+   "when": "before the button",
+   "lost": "The PCH does not start.",
+   "source": "board",
+   "checked": null
+  },
+  "H5": {
+   "simple": "PCH power OK",
+   "real": "PM_PWROK",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "good",
+   "zero": "not good",
+   "when": "after IMVP9_PWRGD",
+   "lost": "The PCH does not release reset. At the PCH end this line is also held low if IMVP9_PWRGD or 3VA_DSW_PWRGD is missing.",
+   "source": "board",
+   "checked": null
+  },
+  "H6": {
+   "simple": "System power OK to PCH",
+   "real": "PM_SYSPWROK",
+   "gives": "EC",
+   "hears": "PCH",
+   "one": "good",
+   "zero": "not good",
+   "when": "the last one before reset is released",
+   "lost": "The PCH does not release reset, the screen is black. At the PCH end this line is also held low if 3VA_DSW_PWRGD is missing.",
+   "source": "net",
+   "checked": null
+  },
+  "H7": {
+   "simple": "Allow backlight",
+   "real": "LCD_BACKOFF#",
+   "gives": "EC",
+   "hears": "LCD panel backlight",
+   "one": "backlight allowed",
+   "zero": "backlight off",
+   "when": "at the end of startup",
+   "lost": "There is an image but no backlight.",
+   "source": "board",
+   "checked": null
+  },
+  "A0": {
+   "simple": "Power LED",
+   "real": "PWR_LED",
+   "gives": "EC",
+   "hears": "LED",
+   "one": "lit",
+   "zero": "off",
+   "when": "right after the button press",
+   "lost": "The LED stays off, startup is not affected.",
+   "source": "board",
+   "checked": null
+  },
+  "A1": {
+   "simple": "Charging LED",
+   "real": "CHG_LED#",
+   "gives": "EC",
+   "hears": "LED",
+   "one": "off",
+   "zero": "lit",
+   "when": "while charging",
+   "lost": "The LED stays off, charging is not affected.",
+   "source": "board",
+   "checked": null
+  },
+  "A2": {
+   "simple": "Battery full LED",
+   "real": "CHG_FULL_LED#",
+   "gives": "EC",
+   "hears": "LED",
+   "one": "off",
+   "zero": "lit",
+   "when": "when the battery is full; with this firmware it also blinks until the host reports boot complete",
+   "lost": "The LED stays off.",
+   "source": "board",
+   "checked": null
+  },
+  "PLT_RST": {
+   "simple": "Platform reset released",
+   "real": "PLT_RST#",
+   "gives": "PCH",
+   "hears": "devices on the platform",
+   "one": "run",
+   "zero": "reset",
+   "when": "the last step of startup",
+   "lost": "The rails are up, but the platform is held in reset. The screen is black, the fan may be spinning.",
+   "source": "board",
+   "checked": "captured with the analyzer on 31 December"
+  },
+  "SDA": {
+   "simple": "Charger bus data",
+   "real": "P_SMB0_DATA",
+   "gives": "EC and devices in turn",
+   "hears": "everything on the bus",
+   "one": "idle or one",
+   "zero": "zero",
+   "when": "always 1 when idle",
+   "lost": "No traffic at all: no charging and no battery data. The board may still turn on.",
+   "source": "board",
+   "checked": "captured with the analyzer on 31 December"
+  },
+  "SCL": {
+   "simple": "Charger bus clock",
+   "real": "P_SMB0_CLK",
+   "gives": "EC",
+   "hears": "charger, battery, sensor",
+   "one": "clock high or idle",
+   "zero": "clock low",
+   "when": "always 1 when idle",
+   "lost": "The same as without the data line.",
+   "source": "board",
+   "checked": "captured with the analyzer on 31 December"
+  },
+  "ADC": {
+   "simple": "Board power rating",
+   "real": "MB_MAX_POWER",
+   "gives": "divider made of two resistors",
+   "hears": "EC",
+   "one": "a voltage, not 0 and 1",
+   "zero": "a voltage, not 0 and 1",
+   "when": "read once at startup",
+   "lost": "The firmware assumes a different rating and a different input current limit.",
+   "source": "board",
+   "checked": "45 W: the first word matched the board"
+  },
+  "R_TOP": {
+   "simple": "Top divider resistor",
+   "real": null,
+   "gives": "3.3 V supply",
+   "hears": "power rating input",
+   "one": "—",
+   "zero": "—",
+   "when": "always",
+   "lost": "The input voltage drops to zero: the firmware decides that the board is rated at 33 W.",
+   "source": "own",
+   "checked": null
+  },
+  "R_BOTTOM": {
+   "simple": "Bottom divider resistor",
+   "real": null,
+   "gives": "ground",
+   "hears": "power rating input",
+   "one": "—",
+   "zero": "—",
+   "when": "always",
+   "lost": "The voltage rises to the supply level: the firmware decides that the board is rated at 120 W.",
+   "source": "own",
+   "checked": null
+  },
+  "SDA_charger": {
+   "simple": "Data to charger",
+   "real": "P_SMB0_DATA",
+   "gives": "EC and charger in turn",
+   "hears": "both",
+   "one": "idle or one",
+   "zero": "zero",
+   "when": "1 when idle",
+   "lost": "The firmware cannot write anything to the charger.",
+   "source": "board",
+   "checked": null
+  },
+  "SCL_charger": {
+   "simple": "Clock to charger",
+   "real": "P_SMB0_CLK",
+   "gives": "EC",
+   "hears": "charger",
+   "one": "clock high or idle",
+   "zero": "clock low",
+   "when": "1 when idle",
+   "lost": "The firmware cannot write anything to the charger.",
+   "source": "board",
+   "checked": null
+  },
+  "SDA_battery": {
+   "simple": "Data to battery",
+   "real": "P_SMB0_DATA",
+   "gives": "EC and battery in turn",
+   "hears": "both",
+   "one": "idle or one",
+   "zero": "zero",
+   "when": "1 when idle",
+   "lost": "The firmware polls the battery every 5 ms and gets no response. The real board did the same.",
+   "source": "board",
+   "checked": null
+  },
+  "SCL_battery": {
+   "simple": "Clock to battery",
+   "real": "P_SMB0_CLK",
+   "gives": "EC",
+   "hears": "battery",
+   "one": "clock high or idle",
+   "zero": "clock low",
+   "when": "1 when idle",
+   "lost": "The firmware polls the battery every 5 ms and gets no response. The real board did the same.",
+   "source": "board",
+   "checked": null
+  },
+  "SDA_sensor": {
+   "simple": "Data to temperature sensor",
+   "real": null,
+   "gives": "EC and temperature sensor in turn",
+   "hears": "both",
+   "one": "idle or one",
+   "zero": "zero",
+   "when": "1 when idle; the sensor is on the same bus as the charger but behind a bus switch: it cannot be seen until the switch turns on",
+   "lost": "The firmware does not know the board temperature, startup is not affected.",
+   "source": "none",
+   "checked": null
+  },
+  "SCL_sensor": {
+   "simple": "Clock to temperature sensor",
+   "real": null,
+   "gives": "EC",
+   "hears": "temperature sensor",
+   "one": "clock high or idle",
+   "zero": "clock low",
+   "when": "1 when idle; the sensor is on the same bus as the charger but behind a bus switch: it cannot be seen until the switch turns on",
+   "lost": "The firmware does not know the board temperature, startup is not affected.",
+   "source": "none",
+   "checked": null
+  },
+  "KSO0": {
+   "simple": "Keyboard column 0",
+   "real": "KSO0",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO1": {
+   "simple": "Keyboard column 1",
+   "real": "KSO1",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO2": {
+   "simple": "Keyboard column 2",
+   "real": "KSO2",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO3": {
+   "simple": "Keyboard column 3",
+   "real": "KSO3",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO4": {
+   "simple": "Keyboard column 4",
+   "real": "KSO4",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": "the O key was checked on the board"
+  },
+  "KSO5": {
+   "simple": "Keyboard column 5",
+   "real": "KSO5",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO6": {
+   "simple": "Keyboard column 6",
+   "real": "KSO6",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": "the G and T keys were checked on the board"
+  },
+  "KSO7": {
+   "simple": "Keyboard column 7",
+   "real": "KSO7",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO8": {
+   "simple": "Keyboard column 8",
+   "real": "KSO8",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": "the H key was checked on the board"
+  },
+  "KSO9": {
+   "simple": "Keyboard column 9",
+   "real": "KSO9",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO10": {
+   "simple": "Keyboard column 10",
+   "real": "KSO10",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": "the W key was checked on the board"
+  },
+  "KSO11": {
+   "simple": "Keyboard column 11",
+   "real": "KSO11",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO12": {
+   "simple": "Keyboard column 12",
+   "real": "KSO12",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO13": {
+   "simple": "Keyboard column 13",
+   "real": "KSO13",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO14": {
+   "simple": "Keyboard column 14",
+   "real": "KSO14",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSO15": {
+   "simple": "Keyboard column 15",
+   "real": "KSO15",
+   "gives": "EC",
+   "hears": "keyboard",
+   "one": "column idle",
+   "zero": "column is being scanned",
+   "when": "always, while the laptop is on",
+   "lost": "All keys in this column stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSI0": {
+   "simple": "Keyboard row 0",
+   "real": "KSI0",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSI1": {
+   "simple": "Keyboard row 1",
+   "real": "KSI1",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSI2": {
+   "simple": "Keyboard row 2",
+   "real": "KSI2",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSI3": {
+   "simple": "Keyboard row 3",
+   "real": "KSI3",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": null
+  },
+  "KSI4": {
+   "simple": "Keyboard row 4",
+   "real": "KSI4",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": "the T key was checked on the board"
+  },
+  "KSI5": {
+   "simple": "Keyboard row 5",
+   "real": "KSI5",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": "the W and O keys were checked on the board"
+  },
+  "KSI6": {
+   "simple": "Keyboard row 6",
+   "real": "KSI6",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": "the G key was checked on the board"
+  },
+  "KSI7": {
+   "simple": "Keyboard row 7",
+   "real": "KSI7",
+   "gives": "keyboard",
+   "hears": "EC",
+   "one": "not pressed",
+   "zero": "pressed",
+   "when": "when a key is pressed and its column is being scanned",
+   "lost": "All keys in this row stop working.",
+   "source": "board",
+   "checked": "the H key was checked on the board"
+  },
+  "E7": {
+   "simple": "CPU throttle request",
+   "real": "EC_GPE7",
+   "gives": "EC",
+   "hears": "CPU: through a resistor and the THRO_CPU# line",
+   "one": "normal operation",
+   "zero": "throttle",
+   "when": "battery discharge current above about 4.2 A; with X415EA.307 and X515EA.307 also CPU at 99 °C or above; X515EAU.204 also drives it low by itself at about 32 seconds",
+   "lost": "The CPU does not learn about the request. Startup is not affected.",
+   "source": "net",
+   "checked": null
+  }
+ },
+ "registers": {
+  "charger": {
+   "12": {
+    "simple": "main charge options",
+    "real": "ChargeOption0"
+   },
+   "14": {
+    "simple": "charge current",
+    "real": "ChargeCurrent"
+   },
+   "15": {
+    "simple": "charge voltage",
+    "real": "ChargeVoltage"
+   },
+   "37": {
+    "simple": "charge options 3",
+    "real": "ChargeOption3"
+   },
+   "38": {
+    "simple": "charge options 2",
+    "real": "ChargeOption2"
+   },
+   "39": {
+    "simple": "discharge current limit",
+    "real": "DischargeCurrent"
+   },
+   "3A": {
+    "simple": "what triggered PROCHOT",
+    "real": "ProchotStatus"
+   },
+   "3B": {
+    "simple": "charge options 1",
+    "real": "ChargeOption1"
+   },
+   "3C": {
+    "simple": "PROCHOT options 0",
+    "real": "ProchotOption0"
+   },
+   "3D": {
+    "simple": "PROCHOT options 1",
+    "real": "ProchotOption1"
+   },
+   "3F": {
+    "simple": "input current limit",
+    "real": "InputCurrent"
+   },
+   "FE": {
+    "simple": "manufacturer ID",
+    "real": "ManufacturerID"
+   },
+   "FF": {
+    "simple": "device ID",
+    "real": "DeviceID"
+   }
+  },
+  "battery": {
+   "02": {
+    "simple": "remaining time alarm",
+    "real": "RemainingTimeAlarm"
+   },
+   "03": {
+    "simple": "battery mode",
+    "real": "BatteryMode"
+   },
+   "08": {
+    "simple": "temperature",
+    "real": "Temperature"
+   },
+   "09": {
+    "simple": "voltage",
+    "real": "Voltage"
+   },
+   "0A": {
+    "simple": "current",
+    "real": "Current"
+   },
+   "0B": {
+    "simple": "average current",
+    "real": "AverageCurrent"
+   },
+   "0C": {
+    "simple": "maximum error",
+    "real": "MaxError"
+   },
+   "0D": {
+    "simple": "state of charge, %",
+    "real": "RelativeStateOfCharge"
+   },
+   "0E": {
+    "simple": "charge relative to design capacity",
+    "real": "AbsoluteStateOfCharge"
+   },
+   "0F": {
+    "simple": "remaining capacity, mAh",
+    "real": "RemainingCapacity"
+   },
+   "10": {
+    "simple": "full charge capacity, mAh",
+    "real": "FullChargeCapacity"
+   },
+   "11": {
+    "simple": "minutes left at this rate",
+    "real": "RunTimeToEmpty"
+   },
+   "14": {
+    "simple": "requested charge current",
+    "real": "ChargingCurrent"
+   },
+   "15": {
+    "simple": "requested charge voltage",
+    "real": "ChargingVoltage"
+   },
+   "16": {
+    "simple": "battery status",
+    "real": "BatteryStatus"
+   },
+   "17": {
+    "simple": "cycle count",
+    "real": "CycleCount"
+   },
+   "18": {
+    "simple": "design capacity",
+    "real": "DesignCapacity"
+   },
+   "19": {
+    "simple": "design voltage",
+    "real": "DesignVoltage"
+   },
+   "1B": {
+    "simple": "manufacture date",
+    "real": "ManufactureDate"
+   },
+   "1C": {
+    "simple": "serial number",
+    "real": "SerialNumber"
+   },
+   "20": {
+    "simple": "manufacturer name",
+    "real": "ManufacturerName"
+   },
+   "21": {
+    "simple": "device name",
+    "real": "DeviceName"
+   },
+   "22": {
+    "simple": "device chemistry",
+    "real": "DeviceChemistry"
+   },
+   "23": {
+    "simple": "manufacturer data",
+    "real": "ManufacturerData"
+   },
+   "3C": {
+    "simple": "cell 4 voltage",
+    "real": null
+   },
+   "3D": {
+    "simple": "cell 3 voltage",
+    "real": null
+   },
+   "3E": {
+    "simple": "cell 2 voltage",
+    "real": null
+   },
+   "3F": {
+    "simple": "cell 1 voltage",
+    "real": null
+   }
+  },
+  "temperature": {
+   "00": {
+    "simple": "temperature of the sensor itself",
+    "real": null
+   },
+   "01": {
+    "simple": "temperature, second channel",
+    "real": null
+   },
+   "FE": {
+    "simple": "manufacturer ID",
+    "real": null
+   },
+   "0B": {
+    "simple": "register 0B",
+    "real": null
+   }
+  },
+  "thermistors": {
+   "00": {
+    "simple": "setting 0",
+    "real": null
+   },
+   "01": {
+    "simple": "setting 1",
+    "real": null
+   },
+   "02": {
+    "simple": "setting 2",
+    "real": null
+   },
+   "03": {
+    "simple": "first thermistor",
+    "real": null
+   },
+   "04": {
+    "simple": "second thermistor",
+    "real": null
+   },
+   "05": {
+    "simple": "third thermistor",
+    "real": null
+   }
+  }
+ },
+ "supplies": {
+  "5VSUS": {
+   "simple": "5 V suspend rail",
+   "real": "+5VSUS",
+   "by": "enabled by 5VSUS_ON",
+   "lost": "3VA_DSW_PWRGD is also missing: the signal is shared. Without 5 V there is no +12VSUS charge pump and no memory rails."
+  },
+  "3VA_DSW": {
+   "simple": "First 3.3 V rail (DSW)",
+   "real": "+3VA_DSW",
+   "by": "enabled by 3VADSW_ON",
+   "lost": "It feeds 3VSUS, 1.8VSUS and 3VS."
+  },
+  "12VSUS": {
+   "simple": "Load-switch charge pump",
+   "real": "+12VSUS",
+   "by": "charge pump driven by the 3.3 V converter, fed from +5VSUS",
+   "lost": "The +3VS, +5VS and +1.8VS load switches have no gate drive: 3.3 V is present on 3VA_DSW, but not on +3VS."
+  },
+  "3VSUS": {
+   "simple": "3.3 V suspend rail for PCH",
+   "real": "+3VSUS",
+   "by": "enabled by VSUS_ON, fed from 3VA_DSW",
+   "lost": "The PCH loses its 3.3 V suspend supply, 3VSUS_PWRGD is low."
+  },
+  "1V8SUS": {
+   "simple": "1.8 V suspend rail",
+   "real": "+1.8VSUS",
+   "by": "enabled by VSUS_ON, fed from 3VA_DSW",
+   "lost": "It looks like “no 3VSUS_PWRGD”, although 3.3 V is present."
+  },
+  "VCCIN_AUX": {
+   "simple": "Auxiliary CPU rail",
+   "real": "+VCCIN_AUX",
+   "by": "enabled by 3VSUS_PWRGD after a delay",
+   "lost": "The PCH stays in reset, although the EC has released its line."
+  },
+  "2V5": {
+   "simple": "Memory, 2.5 V",
+   "real": "+2.5V",
+   "by": "enabled by 1.2V_ON",
+   "lost": "ALL_SYSTEM_PWRGD never goes high, stage 0x56."
+  },
+  "1V2": {
+   "simple": "Memory, 1.2 V",
+   "real": "+1.2V",
+   "by": "enabled by 1.2V_ON, allowed by SLP_S4# from the PCH",
+   "lost": "ALL_SYSTEM_PWRGD never goes high, stage 0x56."
+  },
+  "VTT": {
+   "simple": "Memory, half of 1.2 V",
+   "real": "+VTT",
+   "by": "allowed by the CPU",
+   "lost": "No power good signal covers it: the laptop turns on, but memory does not work and there is no image."
+  },
+  "3VS": {
+   "simple": "3.3 V S0 rail",
+   "real": "+3VS",
+   "by": "load switch, turned on by SUSB_EC#, gate fed from +12VSUS",
+   "lost": "ALL_SYSTEM_PWRGD has nothing to pull it up: the line is at 0."
+  },
+  "5VS": {
+   "simple": "5 V S0 rail",
+   "real": "+5VS",
+   "by": "load switch, turned on by SUSB_EC#, gate fed from +12VSUS",
+   "lost": "No power good signal covers it: the laptop starts without sound and without the fan."
+  },
+  "1V8S": {
+   "simple": "1.8 V S0 rail",
+   "real": "+1.8VS",
+   "by": "load switch, turned on by SUSB_EC#, gate fed from +12VSUS",
+   "lost": "No power good signal covers it. Without it there is no sound."
+  },
+  "CORE": {
+   "simple": "CPU main rail",
+   "real": "+VCCIN",
+   "by": "enabled by ALL_SYSTEM_PWRGD",
+   "lost": "IMVP9_PWRGD is missing, stage 0x57."
+  },
+  "PG_1V2": {
+   "simple": "Memory 1.2 V good",
+   "real": "1.2V_PWRGD",
+   "by": "1.2 V regulator",
+   "lost": "Holds ALL_SYSTEM_PWRGD low."
+  },
+  "PG_2V5": {
+   "simple": "Memory 2.5 V good",
+   "real": "1.8V_PWRGD_R",
+   "by": "2.5 V regulator; the net name is misleading",
+   "lost": "Holds ALL_SYSTEM_PWRGD low."
+  },
+  "PG_AUX": {
+   "simple": "Auxiliary CPU rail good",
+   "real": "VCCIN_AUX_PWRG",
+   "by": "VCCIN_AUX regulator",
+   "lost": "Holds ALL_SYSTEM_PWRGD and the PCH end of RSMRST# low."
+  },
+  "S3": {
+   "simple": "PCH allows the S0 rails",
+   "real": "PM_SUSB#",
+   "by": "PCH",
+   "lost": "Holds ALL_SYSTEM_PWRGD low."
+  },
+  "RSMRST": {
+   "simple": "At the PCH: may start",
+   "real": "PM_RSMRST#_PCH",
+   "by": "EC through a resistor, diodes can hold it low",
+   "lost": "The PCH stays in reset."
+  },
+  "PWROK": {
+   "simple": "At the PCH: PCH power OK",
+   "real": "PM_PWROK_PCH",
+   "by": "EC through a resistor, diodes can hold it low",
+   "lost": "Platform reset is not released."
+  },
+  "SYSPWROK": {
+   "simple": "At the PCH: system power OK",
+   "real": "PM_SYSPWROK_PCH",
+   "by": "EC through a resistor, a diode can hold it low",
+   "lost": "Platform reset is not released."
+  }
+ }
+}

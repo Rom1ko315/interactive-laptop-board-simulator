@@ -1,0 +1,348 @@
+{
+ "about": "Numbers of this board: the calibration of a healthy one. Measured something? Put the number into \"measured\" and the day into \"date\", then restart. A zero or a strange number on the board is a fault, not a calibration: break the same thing on the page instead. Names and notes are in board_words_en.json and board_words_ru.json.",
+ "values": {
+  "adapter_volts": {
+   "expected": 19.0,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 19.66,
+   "date": "2026-12-31"
+  },
+  "charger_volts": {
+   "expected": 19.0,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 19.43,
+   "date": "2026-12-31"
+  },
+  "bus_volts": {
+   "expected": 19.0,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 19.35,
+   "date": "2026-12-31"
+  },
+  "acdet_top": {
+   "expected": 127,
+   "unit": "kohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "acdet_bottom": {
+   "expected": 20,
+   "unit": "kohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "acdet_volts": {
+   "expected": 2.59,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 2.626,
+   "date": "2026-12-31"
+  },
+  "acdet_on": {
+   "expected": 2.4,
+   "unit": "V",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  },
+  "acdet_off": {
+   "expected": 2.345,
+   "unit": "V",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  },
+  "vcc_high": {
+   "expected": 26.0,
+   "unit": "V",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  },
+  "vcc_back": {
+   "expected": 24.0,
+   "unit": "V",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  },
+  "regn": {
+   "expected": 6.0,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 6.0,
+   "date": "2026-12-31"
+  },
+  "acok": {
+   "expected": 6.0,
+   "unit": "V",
+   "origin": "expected",
+   "measured": 4.65,
+   "date": "2026-12-31"
+  },
+  "shunt_input": {
+   "expected": 10,
+   "unit": "mohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "shunt_battery": {
+   "expected": 10,
+   "unit": "mohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "power_top": {
+   "expected": 100,
+   "unit": "kohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "power_bottom": {
+   "expected": 56,
+   "unit": "kohm",
+   "origin": "boardview",
+   "measured": null,
+   "date": null
+  },
+  "power_supply": {
+   "expected": 3.3,
+   "unit": "V",
+   "origin": "expected",
+   "measured": null,
+   "date": null
+  },
+  "power_volts": {
+   "expected": 1.18,
+   "unit": "V",
+   "origin": "expected",
+   "measured": null,
+   "date": null
+  },
+  "t_first": {
+   "expected": 1.5,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_3vsus": {
+   "expected": 8,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_rise": {
+   "expected": 0.9,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_aux": {
+   "expected": 1.0,
+   "unit": "ms",
+   "origin": "expected",
+   "measured": null,
+   "date": null
+  },
+  "t_1v2": {
+   "expected": 2.3,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_2v5": {
+   "expected": 2.7,
+   "unit": "ms",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  },
+  "t_3vs": {
+   "expected": 0.5,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_all": {
+   "expected": 0.7,
+   "unit": "ms",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_core": {
+   "expected": 1.6,
+   "unit": "ms",
+   "origin": "related",
+   "measured": null,
+   "date": null
+  },
+  "t_chipset": {
+   "expected": 7.7,
+   "unit": "ms",
+   "origin": "expected",
+   "measured": null,
+   "date": null
+  },
+  "t_espi": {
+   "expected": 135,
+   "unit": "ms",
+   "origin": "record",
+   "measured": null,
+   "date": null
+  },
+  "v_5VSUS": {
+   "expected": 5.08,
+   "unit": "V",
+   "origin": "calc",
+   "measured": 5.16,
+   "date": "2026-12-31"
+  },
+  "v_3VA_DSW": {
+   "expected": 3.36,
+   "unit": "V",
+   "origin": "calc",
+   "measured": 3.38,
+   "date": "2026-12-31"
+  },
+  "v_12VSUS": {
+   "expected": 13,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_3VSUS": {
+   "expected": 3.36,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_1V8SUS": {
+   "expected": 1.81,
+   "unit": "V",
+   "origin": "calc",
+   "measured": 1.81,
+   "date": "2026-12-31"
+  },
+  "v_VCCIN_AUX": {
+   "expected": 1.8,
+   "unit": "V",
+   "origin": "related",
+   "measured": null,
+   "date": null
+  },
+  "v_2V5": {
+   "expected": 2.52,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_1V2": {
+   "expected": 1.23,
+   "unit": "V",
+   "origin": "calc",
+   "measured": 1.24,
+   "date": "2026-12-31"
+  },
+  "v_VTT": {
+   "expected": 0.61,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_3VS": {
+   "expected": 3.36,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_5VS": {
+   "expected": 5.08,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "v_1V8S": {
+   "expected": 1.81,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "adc_scale": {
+   "expected": 3.0,
+   "unit": "V",
+   "origin": "related",
+   "measured": null,
+   "date": null
+  },
+  "sensor_limit": {
+   "expected": 100,
+   "unit": "C",
+   "origin": "related",
+   "measured": null,
+   "date": null
+  },
+  "hold_reset": {
+   "expected": 17,
+   "unit": "s",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "acdet_short": {
+   "expected": 1.64,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "ilim": {
+   "expected": 1.18,
+   "unit": "V",
+   "origin": "calc",
+   "measured": 1.38,
+   "date": "2026-12-31"
+  },
+  "sag": {
+   "expected": 17.5,
+   "unit": "V",
+   "origin": "calc",
+   "measured": null,
+   "date": null
+  },
+  "t_autostart": {
+   "expected": 300,
+   "unit": "ms",
+   "origin": "record",
+   "measured": null,
+   "date": null
+  },
+  "t_2v5_up": {
+   "expected": 0.7,
+   "unit": "ms",
+   "origin": "datasheet",
+   "measured": null,
+   "date": null
+  }
+ }
+}

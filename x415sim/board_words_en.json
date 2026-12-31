@@ -1,0 +1,258 @@
+{
+ "about": "The numbers of this board: the calibration of a good one. After a measurement, enter the number in measured and the day in date, then restart: the model uses the measured value, and the expected one stays next to it. If the board reads zero or something odd, that is a fault, not a calibration: do not enter it here, create the same fault on the page instead.",
+ "origins": {
+  "boardview": "from the boardview",
+  "datasheet": "from the datasheet",
+  "related": "from a related part",
+  "calc": "calculated from the boardview and datasheet",
+  "expected": "expected, assumed",
+  "record": "fitted to a capture from the board"
+ },
+ "values": {
+  "adapter_volts": {
+   "name": "Adapter voltage",
+   "unit_name": "V",
+   "note": "at the DC jack, laptop running; the current was not measured at the time"
+  },
+  "charger_volts": {
+   "name": "Charger input, laptop running on the adapter",
+   "unit_name": "V",
+   "note": "0.23 V below the DC jack. The current was not measured, so the resistance is unknown: we assume the same loss at any current"
+  },
+  "bus_volts": {
+   "name": "System rail after the input FETs",
+   "unit_name": "V",
+   "note": "another 0.08 V is lost across the FETs and the sense resistor; also assumed to be the same at any current"
+  },
+  "acdet_top": {
+   "name": "ACDET divider, top resistor",
+   "unit_name": "kΩ",
+   "note": ""
+  },
+  "acdet_bottom": {
+   "name": "ACDET divider, bottom resistor",
+   "unit_name": "kΩ",
+   "note": ""
+  },
+  "acdet_volts": {
+   "name": "ACDET with the adapter connected",
+   "unit_name": "V",
+   "note": "this is 0.1352 of the 19.43 V at the charger input; the 127 and 20 kΩ resistors give 0.1361"
+  },
+  "acdet_on": {
+   "name": "ACDET: adapter valid above",
+   "unit_name": "V",
+   "note": "2.375–2.425 V according to the datasheet"
+  },
+  "acdet_off": {
+   "name": "ACDET: adapter lost below",
+   "unit_name": "V",
+   "note": "2.30–2.395 V according to the datasheet"
+  },
+  "vcc_high": {
+   "name": "Charger overvoltage protection: disconnects above",
+   "unit_name": "V",
+   "note": "compared at the charger’s own supply pin, which is one diode drop below the adapter; 24–28 V according to the datasheet"
+  },
+  "vcc_back": {
+   "name": "Charger overvoltage protection: reconnects below",
+   "unit_name": "V",
+   "note": "the datasheet description says 24 V, but its table puts the return 1 V below the trip point, that is, at about 25 V; 24 is used"
+  },
+  "regn": {
+   "name": "REGN, internal charger supply",
+   "unit_name": "V",
+   "note": "5.7–6.3 V according to the datasheet"
+  },
+  "acok": {
+   "name": "ACOK with the adapter connected",
+   "unit_name": "V",
+   "note": "expected 6 V: it is pulled up to REGN through 100 kΩ. Where the other 1.35 V goes is unknown, but the adapter is still accepted"
+  },
+  "shunt_input": {
+   "name": "Input sense resistor",
+   "unit_name": "mΩ",
+   "note": ""
+  },
+  "shunt_battery": {
+   "name": "Charge sense resistor",
+   "unit_name": "mΩ",
+   "note": ""
+  },
+  "power_top": {
+   "name": "Rating divider, top resistor",
+   "unit_name": "kΩ",
+   "note": ""
+  },
+  "power_bottom": {
+   "name": "Rating divider, bottom resistor",
+   "unit_name": "kΩ",
+   "note": ""
+  },
+  "power_supply": {
+   "name": "Rating divider supply",
+   "unit_name": "V",
+   "note": ""
+  },
+  "power_volts": {
+   "name": "Rating input of the EC",
+   "unit_name": "V",
+   "note": "does not depend on the ADC full scale"
+  },
+  "t_first": {
+   "name": "3VADSW_ON and 5VSUS_ON → 3VA_DSW_PWRGD",
+   "unit_name": "ms",
+   "note": "1–2 expected; soft-start takes at least 0.9"
+  },
+  "t_3vsus": {
+   "name": "VSUS_ON → 3VSUS_PWRGD",
+   "unit_name": "ms",
+   "note": "from 3 to 15: almost all of it is two capacitors charging"
+  },
+  "t_rise": {
+   "name": "Rise of the 5 V, 3.3 V and 1.8 V suspend rails",
+   "unit_name": "ms",
+   "note": "for 1.8 V the table gives only a minimum of 0.5"
+  },
+  "t_aux": {
+   "name": "3VSUS_PWRGD → +VCCIN_AUX good",
+   "unit_name": "ms",
+   "note": "the documents do not give a startup time"
+  },
+  "t_1v2": {
+   "name": "1.2V_ON → 1.2V_PWRGD",
+   "unit_name": "ms",
+   "note": "from 1.6 to 3.1"
+  },
+  "t_2v5": {
+   "name": "1.2V_ON → 2.5V_PWRGD",
+   "unit_name": "ms",
+   "note": "from 1.4 to 5.4"
+  },
+  "t_3vs": {
+   "name": "SUSB_EC# → +3VS rises",
+   "unit_name": "ms",
+   "note": "from 0.45 to 0.7"
+  },
+  "t_all": {
+   "name": "SUSB_EC# → ALL_SYSTEM_PWRGD",
+   "unit_name": "ms",
+   "note": "from 0.5 to 1 if memory is already good"
+  },
+  "t_core": {
+   "name": "ALL_SYSTEM_PWRGD → IMVP9_PWRGD",
+   "unit_name": "ms",
+   "note": "no more than 2.5"
+  },
+  "t_chipset": {
+   "name": "PM_SYSPWROK → PCH releases reset",
+   "unit_name": "ms",
+   "note": "the rest of the measured 0.243 s, not an independent number"
+  },
+  "t_espi": {
+   "name": "PM_RSMRST# → PCH ready to continue startup",
+   "unit_name": "ms",
+   "note": "we had predicted 140–160; on a capture not used for the fit 140 agreed and 160 did not. With that capture included the range is 130–140. What exactly happens inside the PCH is unknown"
+  },
+  "v_5VSUS": {
+   "name": "+5VSUS",
+   "unit_name": "V",
+   "note": ""
+  },
+  "v_3VA_DSW": {
+   "name": "+3VA_DSW",
+   "unit_name": "V",
+   "note": ""
+  },
+  "v_12VSUS": {
+   "name": "+12VSUS",
+   "unit_name": "V",
+   "note": "12–14 expected"
+  },
+  "v_3VSUS": {
+   "name": "+3VSUS",
+   "unit_name": "V",
+   "note": "fed from +3VA_DSW through a load switch, 10–30 mV lower under load"
+  },
+  "v_1V8SUS": {
+   "name": "+1.8VSUS",
+   "unit_name": "V",
+   "note": ""
+  },
+  "v_VCCIN_AUX": {
+   "name": "+VCCIN_AUX",
+   "unit_name": "V",
+   "note": "unless the CPU has requested less"
+  },
+  "v_2V5": {
+   "name": "+2.5V",
+   "unit_name": "V",
+   "note": ""
+  },
+  "v_1V2": {
+   "name": "+1.2V",
+   "unit_name": "V",
+   "note": "1.21 to 1.25 was expected; on-board memory only"
+  },
+  "v_VTT": {
+   "name": "+VTT",
+   "unit_name": "V",
+   "note": "half of 1.2 V"
+  },
+  "v_3VS": {
+   "name": "+3VS",
+   "unit_name": "V",
+   "note": "fed from +3VA_DSW through a load switch, 10–30 mV lower under load"
+  },
+  "v_5VS": {
+   "name": "+5VS",
+   "unit_name": "V",
+   "note": "fed from +5VSUS through a load switch, 10–30 mV lower under load"
+  },
+  "v_1V8S": {
+   "name": "+1.8VS",
+   "unit_name": "V",
+   "note": "fed from +1.8VSUS through a load switch"
+  },
+  "adc_scale": {
+   "name": "EC ADC full scale",
+   "unit_name": "V",
+   "note": "with this scale the firmware thresholds fall on round values of 1.00, 1.40, 2.20 and 2.60 V"
+  },
+  "sensor_limit": {
+   "name": "Temperature sensor: EC reset above, until the firmware writes its own limit",
+   "unit_name": "°C",
+   "note": "from the threshold resistor: 10.5 kΩ expected, 10.26 kΩ on the board. The over-temperature reset itself was not tested; the firmware later writes 80 °C"
+  },
+  "hold_reset": {
+   "name": "EC reset after holding the power button for",
+   "unit_name": "s",
+   "note": "from 13 to 28, depending on the transistor threshold"
+  },
+  "acdet_short": {
+   "name": "ACDET with the system rail shorted",
+   "unit_name": "V",
+   "note": "from 1.60 to 1.75: depends on the diode"
+  },
+  "ilim": {
+   "name": "ILIM: charge current limit",
+   "unit_name": "V",
+   "note": "at startup it jumped to about 2.3. Why it is not 1.18 is unknown: the 54 kΩ to ground measured without power cannot be explained by the 180 and 100 kΩ resistors"
+  },
+  "sag": {
+   "name": "The board requests CPU throttling when the adapter sags below",
+   "unit_name": "V",
+   "note": "offset up to 0.25 V"
+  },
+  "t_autostart": {
+   "name": "PM_RSMRST# → PCH powers the laptop on by itself, because of the adapter",
+   "unit_name": "ms",
+   "note": "fitted to a capture, no later than 330. The owner has confirmed that the board powers on by itself when the adapter is connected"
+  },
+  "t_2v5_up": {
+   "name": "1.2V_ON → +2.5V rises",
+   "unit_name": "ms",
+   "note": "the voltage is up at this point, power good comes later"
+  }
+ }
+}
